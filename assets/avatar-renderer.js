@@ -176,6 +176,7 @@ var ClayAvatar = (() => {
   uniform float fadeBottom;
   uniform float registered;
   uniform float hasSilhouette;
+  uniform float hasPortraitAlpha;
   uniform float hasEyeOpening;
   uniform float naturalEyes;
   uniform vec2 maskGrid;
@@ -249,40 +250,49 @@ var ClayAvatar = (() => {
     return mix(rgb,mix(sclera,iris,irisAlpha),opening*activity);
   }
 
-  vec4 character(sampler2D map, vec2 uv, vec4 eye0, vec4 eye1, vec4 plate0, vec4 plate1, vec4 whites, vec2 tile) {
+  struct Portrait {
     vec3 rgb;
+    float key;
+    float opacity;
+  };
+
+  Portrait character(sampler2D map, vec2 uv, vec4 eye0, vec4 eye1, vec4 plate0, vec4 plate1, vec4 whites, vec2 tile) {
+    vec2 sampleAt = uv;
+    if (hasEyeOpening < .5) sampleAt = moveEye(moveEye(uv,eye0),eye1);
+    vec4 texel = texture2D(map,sampleAt);
+    // Premultiplication keeps transparent texels from darkening the sampled edge.
+    vec3 rgb = texel.rgb / max(mix(1.0,texel.a,hasPortraitAlpha),.001);
     if (hasEyeOpening > .5) {
-      rgb = texture2D(map,uv).rgb;
       rgb = drawIris(map,uv,rgb,eye0,plate0,whites.xy,tile);
       rgb = drawIris(map,uv,rgb,eye1,plate1,whites.zw,tile);
-    } else {
-      rgb = texture2D(map,moveEye(moveEye(uv,eye0),eye1)).rgb;
     }
-    // The sage backdrop is green-dominant; clay skin, hair and clothing are warm or neutral.
+    // Keep the original weighting inside the portrait during pose interpolation.
     float luma = dot(rgb, vec3(.21,.72,.07));
     float green = smoothstep(-.020,.017,rgb.g-rgb.r)
       * smoothstep(.061,.104,rgb.r-rgb.b)
       * smoothstep(.20,.33,luma);
-    return vec4(rgb,1.0-green);
+    return Portrait(rgb,1.0-green,mix(1.0,texel.a,hasPortraitAlpha));
   }
 
   void main() {
-    vec4 a = character(poseA,uvA,eyeA0,eyeA1,plateA0,plateA1,whitesA,maskTileA);
-    vec4 b = character(poseB,uvB,eyeB0,eyeB1,plateB0,plateB1,whitesB,maskTileB);
+    Portrait a = character(poseA,uvA,eyeA0,eyeA1,plateA0,plateA1,whitesA,maskTileA);
+    Portrait b = character(poseB,uvB,eyeB0,eyeB1,plateB0,plateB1,whitesB,maskTileB);
     float appearance = mix(smoothstep(.26,.74,blend),blend,registered);
-    float coverage = mix(a.a,b.a,appearance);
-    float alpha = smoothstep(.24,.76,coverage);
+    float coverage = mix(a.opacity,b.opacity,appearance);
+    float key = mix(a.key,b.key,appearance);
+    float alpha = mix(smoothstep(.24,.76,key),coverage,hasPortraitAlpha);
     if (hasSilhouette > .5) {
       float edgeA = texture2D(silhouette,maskUv(uvA,maskTileA)).r;
       float edgeB = texture2D(silhouette,maskUv(uvB,maskTileB)).r;
       // Interpolate the outline itself so occluded ears or cheeks do not double-expose.
-      alpha = smoothstep(.481,.519,mix(edgeA,edgeB,blend));
+      // One source pixel is about .02 in the signed-distance atlas.
+      float choke = .02*hasPortraitAlpha;
+      alpha = smoothstep(.481+choke,.519+choke,mix(edgeA,edgeB,blend));
+      if (hasPortraitAlpha > .5) alpha *= smoothstep(.01,.18,coverage);
     }
     alpha *= 1.0-fadeBottom*smoothstep(.78,.996,mix(uvA.y,uvB.y,blend));
-    // The silhouette can retain antialiased pixels that the color key discards.
-    // Give those pixels their source color rather than exposing black at the edge.
-    float weightA = max(a.a,.04*hasSilhouette);
-    float weightB = max(b.a,.04*hasSilhouette);
+    float weightA = a.opacity*max(a.key,.04*hasSilhouette);
+    float weightB = b.opacity*max(b.key,.04*hasSilhouette);
     vec3 color = mix(a.rgb*weightA,b.rgb*weightB,appearance)
       / max(mix(weightA,weightB,appearance),.001);
     gl_FragColor = vec4(color*(1.0-shade), alpha);
@@ -299,7 +309,7 @@ var ClayAvatar = (() => {
     }
     return new Uint16Array(indices);
   }
-  var createAvatarRenderer = (canvas, images, poseNames = poses, poseMeshes, distanceImage, eyeOpeningImage) => {
+  var createAvatarRenderer = (canvas, images, poseNames = poses, poseMeshes, distanceImage, eyeOpeningImage, rgbaPoses = false) => {
     var _a, _b;
     const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: false, preserveDrawingBuffer: true });
     if (!gl) throw new Error("The avatar animation requires WebGL.");
@@ -339,6 +349,7 @@ var ClayAvatar = (() => {
     gl.uniform1i(uniform("poseB"), 1);
     gl.uniform1i(uniform("silhouette"), distanceImage ? 2 : 0);
     gl.uniform1f(uniform("hasSilhouette"), Number(Boolean(distanceImage)));
+    gl.uniform1f(uniform("hasPortraitAlpha"), Number(rgbaPoses));
     gl.uniform1i(uniform("eyeOpening"), eyeOpeningImage ? 3 : 0);
     gl.uniform1f(uniform("hasEyeOpening"), Number(Boolean(eyeOpeningImage)));
     gl.uniform1f(uniform("naturalEyes"), Number(Boolean(poseMeshes == null ? void 0 : poseMeshes.naturalEyes)));
@@ -370,9 +381,10 @@ var ClayAvatar = (() => {
         refined.set(pair, buffer);
       }
     }
-    const uploadTexture = (image) => {
+    const uploadTexture = (image, premultiply = false) => {
       const texture = gl.createTexture();
       gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, premultiply);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
@@ -385,7 +397,7 @@ var ClayAvatar = (() => {
       const buffer = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
       gl.bufferData(gl.ARRAY_BUFFER, (_a2 = positions[pose]) != null ? _a2 : positions.front, gl.STATIC_DRAW);
-      const texture = uploadTexture(images[index]);
+      const texture = uploadTexture(images[index], rgbaPoses);
       const toEyeUniforms = (values) => [
         values.slice(0, 4).map((value) => value / 480),
         values.slice(4, 8).map((value) => value / 480)

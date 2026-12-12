@@ -8,6 +8,7 @@
   const jump = opening.querySelector(".avatar-link");
   const canvas = stage.querySelector("canvas");
   const poster = stage.querySelector(".avatar-poster");
+  const textureVersion = new URL(poster.src).search;
   const nav = document.querySelector(".topbar");
   const compact = window.matchMedia("(max-width: 740px)");
   const still = window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 480px)");
@@ -106,7 +107,7 @@
     if (window.ClayAvatarLocalTextures) return Promise.resolve(window.ClayAvatarLocalTextures);
     return new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = new URL("local-textures.js", poster.src).href;
+      script.src = new URL(`local-textures.js${textureVersion}`, poster.src).href;
       script.onload = () => resolve(window.ClayAvatarLocalTextures);
       script.onerror = reject;
       document.head.append(script);
@@ -146,7 +147,7 @@
         } else {
           await poster.decode();
           images = [poster, ...await Promise.all(poses.slice(1).map((pose) =>
-            loadImage(new URL(`${pose}.jpg`, poster.src).href),
+            loadImage(new URL(`${pose}.png${textureVersion}`, poster.src).href),
           ))];
         }
       }
@@ -155,7 +156,7 @@
         eyeOpeningImage || (meshes?.eyeMask ? loadImage(meshes.eyeMask).catch(() => null) : null),
       ]);
       if (still.matches) return;
-      drawAvatar = window.ClayAvatar.createAvatarRenderer(canvas, images, poses, meshes, distanceImage, eyeOpeningImage);
+      drawAvatar = window.ClayAvatar.createAvatarRenderer(canvas, images, poses, meshes, distanceImage, eyeOpeningImage, true);
       initialPosition = true;
       setInteractive(true);
     } catch {
