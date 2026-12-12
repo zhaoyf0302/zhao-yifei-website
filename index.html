@@ -3,34 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f1e6">
-  <meta name="description" content="赵逸飞的个人简历与视觉内容作品。IP操盘手，持续进步。">
-  <title>赵逸飞 — IP操盘手</title>
+  <meta name="theme-color" content="#F6F4EE">
+  <meta name="description" content="赵逸飞的 IP 编导作品集，包含教培短视频、北京中轴线、项目复盘与 AI 工作台。">
+  <title>赵逸飞 · IP 编导作品集</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Noto+Sans+SC:wght@400;500;600;700;800&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/avatar-hero.css">
-  <link rel="stylesheet" href="assets/profile-vibe.css">
-  <link rel="stylesheet" href="assets/profile-frame.css">
-  <link rel="stylesheet" href="assets/profile-stories.css">
   <script defer src="assets/avatar-renderer.js"></script>
   <script defer src="assets/avatar/original-eyes/pose-mesh.js"></script>
   <script defer src="assets/avatar-hero.js"></script>
   <script defer src="assets/avatar-gaze.js"></script>
-  <script defer src="assets/profile-vibe.js"></script>
-  <script defer src="assets/profile-frame.js"></script>
-  <script defer src="assets/profile-stories.js"></script>
   <style>
     :root {
-      --paper: #f4f1e6;
-      --paper-deep: #e7eadc;
-      --ink: #25382d;
-      --muted: #59685b;
-      --moss: #49634d;
-      --forest: #344d3a;
-      --clay: #aa694f;
-      --sage: #d9e3cf;
-      --line: #7e927354;
+      --paper: #F6F4EE;
+      --paper-deep: #EAE4D7;
+      --ink: #181817;
+      --muted: #5B5449;
+      --moss: #75532B;
+      --forest: #332B21;
+      --clay: #B8822A;
+      --sage: #DED4C3;
+      --line: #77674D44;
       --serif: "Bricolage Grotesque", "ZCOOL KuaiLe", "Iowan Old Style", "Songti SC", Georgia, serif;
       --sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
       --mx: 50%;
@@ -41,9 +35,9 @@
     body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); overflow-x: clip; }
     .scroll-progress { position: fixed; z-index: 30; inset: 0 0 auto; height: 3px; background: transparent; }
     .scroll-progress span { display: block; width: 0; height: 100%; background: var(--clay); }
-    .pointer-follower { position: fixed; z-index: 40; top: 0; left: 0; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid #4b644ed9; border-radius: 50%; color: white; background: #54705529; backdrop-filter: blur(4px); pointer-events: none; opacity: 0; transform: translate3d(-100px,-100px,0) scale(.65); transition: width .25s, height .25s, opacity .2s, background .25s, border-color .25s; font-size: 8px; letter-spacing: .04em; font-weight: 800; }
+    .pointer-follower { position: fixed; z-index: 40; top: 0; left: 0; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid #70573899; border-radius: 50%; color: white; background: #97724429; backdrop-filter: blur(4px); pointer-events: none; opacity: 0; transform: translate3d(-100px,-100px,0) scale(.65); transition: width .25s, height .25s, opacity .2s, background .25s, border-color .25s; font-size: 8px; letter-spacing: .04em; font-weight: 800; }
     .pointer-follower.is-on { opacity: 1; }
-    .pointer-follower.is-active { width: 76px; height: 76px; border-color: var(--clay); background: #8d4e3bd9; }
+    .pointer-follower.is-active { width: 76px; height: 76px; border-color: var(--clay); background: #8C622CDD; }
     .pointer-follower.is-active::after { content: "VIEW"; }
     .cursor-ready, .cursor-ready a, .cursor-ready button { cursor: none; }
     body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 8; opacity: .14; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E"); }
@@ -51,7 +45,7 @@
     button { font: inherit; }
     .shell { width: min(1220px, calc(100% - 64px)); margin: 0 auto; position: relative; z-index: 2; }
     main { position: relative; overflow-x: clip; }
-    .topbar { position: sticky; top: 0; z-index: 10; background: #f4f1e6ed; backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+    .topbar { position: sticky; top: 0; z-index: 10; background: #F6F4EEed; backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
     .topbar-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; }
     .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 750; letter-spacing: .04em; }
     .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; color: white; background: var(--moss); border-radius: 50%; font: 18px var(--serif); box-shadow: 4px 4px 0 var(--clay); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
@@ -80,7 +74,7 @@
     .guide-next:hover { color: var(--clay); }
 
     .story-ink { position: absolute; z-index: 1; inset: 0 auto 0 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-    .story-ink path { fill: none; stroke: #49634d; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; opacity: .24; vector-effect: non-scaling-stroke; }
+    .story-ink path { fill: none; stroke: #75532B; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; opacity: .24; vector-effect: non-scaling-stroke; }
     .ticker { overflow: hidden; border-block: 1px solid var(--line); background: var(--sage); color: var(--forest); }
     .ticker-track { display: flex; width: max-content; gap: 26px; padding: 9px 0; animation: marquee 27s linear infinite; font-size: 11px; letter-spacing: .12em; font-weight: 650; }
     .ticker-track span { display: inline-flex; align-items: center; gap: 26px; }
@@ -100,7 +94,7 @@
     .about-note .quote-mark { color: #cda98b; font: 36px/.7 var(--serif); }
     .about-note p { margin: 8px 0 0; font: 500 clamp(18px, 2.1vw, 28px)/1.5 var(--serif); letter-spacing: -.03em; }
     .profile-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
-    .profile-item { min-height: 83px; padding: clamp(10px, 1.25vw, 17px); border: 1px solid var(--line); border-radius: 9px; background: #f4f1e6; }
+    .profile-item { min-height: 83px; padding: clamp(10px, 1.25vw, 17px); border: 1px solid var(--line); border-radius: 9px; background: #F6F4EE; }
     .profile-item:last-child { grid-column: 1 / -1; }
     .profile-label { display: block; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
     .profile-value { display: block; margin-top: 12px; font-size: 17px; font-weight: 700; }
@@ -172,8 +166,8 @@
     .works-signoff p { margin: 0; font-size: clamp(13px, 1.2vw, 17px); line-height: 1.6; }
     .works-signoff div p { margin-bottom: 7px; color: #556c53; font-size: 10px; font-weight: 750; letter-spacing: .14em; }
     .works-signoff strong { display: block; font: 500 clamp(28px, 4vw, 56px)/1.05 var(--serif); }
-    .lightbox { width: min(92vw, 1080px); max-width: none; max-height: 90vh; padding: 18px; overflow: visible; border: 1px solid rgba(255,255,255,.2); border-radius: 24px; color: white; background: #27392bf7; box-shadow: 0 30px 100px rgba(0,0,0,.4); }
-    .lightbox::backdrop { background: #17241bd1; backdrop-filter: blur(12px); }
+    .lightbox { width: min(92vw, 1080px); max-width: none; max-height: 90vh; padding: 18px; overflow: visible; border: 1px solid rgba(255,255,255,.2); border-radius: 24px; color: white; background: var(--studio-dark); box-shadow: 0 30px 100px rgba(0,0,0,.4); }
+    .lightbox::backdrop { background: #141311D9; backdrop-filter: blur(12px); }
     .lightbox[open] { animation: lightbox-in .45s cubic-bezier(.2,.8,.2,1) both; }
     .lightbox-inner { display: grid; grid-template-columns: 1fr 220px; gap: 20px; align-items: end; }
     .lightbox img { display: block; width: 100%; max-height: calc(90vh - 40px); object-fit: contain; border-radius: 14px; background: rgba(255,255,255,.05); }
@@ -184,14 +178,14 @@
     .lightbox-close { position: absolute; top: -16px; right: -16px; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; color: white; background: var(--clay); cursor: pointer; font-size: 22px; transition: transform .25s; }
     .lightbox-close:hover { transform: rotate(90deg) scale(1.08); }
 
-    .contact-section { --moss: #e4ead8; --forest: #d2dfc5; --sage: #d7e4ce; position: relative; z-index: 2; overflow: hidden; padding: clamp(38px, 6vw, 83px) 0; color: #fff8e9; background: #324b39; }
+    .contact-section { --moss: var(--pf-accent-dark); --forest: #EAE4D7; --sage: #DED4C3; position: relative; z-index: 2; overflow: hidden; padding: clamp(38px, 6vw, 83px) 0; color: #fff8e9; background: var(--studio-dark); }
     .contact-section::before { content: ""; position: absolute; width: 480px; height: 480px; top: -280px; right: -80px; border: 1px solid rgba(255,255,255,.24); border-radius: 50%; box-shadow: 0 0 0 50px rgba(255,255,255,.035), 0 0 0 110px rgba(255,255,255,.03); }
     .contact-inner { position: relative; display: grid; grid-template-columns: minmax(0,1.4fr) minmax(220px,.6fr); align-items: center; gap: clamp(16px, 4vw, 56px); }
     .contact-section .section-kicker { color: var(--sage); }
     .contact-section .section-kicker::before { background: var(--clay); }
     .contact-title { max-width: 600px; margin: 17px 0 15px; font: 500 clamp(42px, 6vw, 72px)/1.08 var(--serif); letter-spacing: -.06em; }
     .contact-copy { margin: 0; color: rgba(255,255,255,.76); font-size: 13px; line-height: 1.8; }
-    .contact-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(14px, 2vw, 24px); border: 1px solid #d0dfc45e; border-radius: 13px; background: #e5edcf0a; }
+    .contact-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(14px, 2vw, 24px); border: 1px solid var(--studio-dark-line); border-radius: 13px; background: var(--studio-card); }
     .contact-button { border: 0; color: #2b4031; cursor: pointer; }
     .contact-phone { color: white; font-size: 13px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.55); padding-bottom: 5px; transition: color .2s, border-color .2s; }
     .contact-phone:hover { color: var(--sage); border-color: var(--sage); }
@@ -264,18 +258,25 @@
       .work-study-image:is(:hover,:focus-visible) img { transform: none; }
     }
   </style>
+  <link rel="stylesheet" href="assets/portfolio/portfolio.css">
+  <link rel="stylesheet" href="assets/portfolio/studio-visuals.css">
+  <script defer src="assets/portfolio/cases.js"></script>
+  <script defer src="assets/portfolio/portfolio.js"></script>
+  <script defer src="assets/portfolio/studio-visuals.js"></script>
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"><span id="progress-bar"></span></div>
+  <span class="studio-cursor" id="studio-cursor" aria-hidden="true"></span>
   <div class="pointer-follower" id="pointer-follower" aria-hidden="true"></div>
-  <div class="topbar">
-    <div class="shell topbar-inner">
-      <a class="brand" href="#top" aria-label="回到赵逸飞简历顶部"><span class="brand-mark">逸</span><span>赵逸飞 <small style="color:var(--muted);font-weight:500">/ 简历</small></span></a>
-      <nav class="nav" aria-label="主导航">
-        <a href="#profile">简介</a><a href="#profile-stories">故事</a><a href="#works">作品</a><a href="#contact" class="nav-cta">联系我</a>
-      </nav>
-    </div>
+  <div class="topbar pf-glass" id="pf-glass">
+  <div class="shell topbar-inner">
+    <a class="brand" href="#top" aria-label="回到赵逸飞个人网站顶部"><span class="brand-mark">逸</span><span>赵逸飞</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a data-magnetic href="#achievements">战绩</a><a data-magnetic href="#highlights">爆款</a><a data-magnetic href="#pipeline">全链路</a><a data-magnetic href="#ai-tools">AI工具</a>
+    </nav>
   </div>
+</div>
+<div class="pf-nav-space" aria-hidden="true"></div>
   <main id="top">
     <svg class="story-ink" id="story-ink" aria-hidden="true" preserveAspectRatio="none"><path id="story-ink-path"></path></svg>
     <section class="avatar-story is-onstage" id="avatar-story" aria-labelledby="hero-title">
@@ -291,6 +292,13 @@
             <p class="avatar-kicker">ZHAO YIFEI / BEIJING</p>
             <h1 id="hero-title">赵逸飞</h1>
             <p class="avatar-role">IP操盘手 · 视觉内容创作者</p>
+            <p class="pf-career-intent">求职意向：IP 编导 / 短视频内容操盘 · 坐标北京</p>
+            <div class="pf-career-row">
+  <a class="pf-career-download" data-resume-download target="_blank" rel="noopener" download="赵逸飞-IP编导-简历.pdf">下载简历 PDF <span aria-hidden="true">↓</span></a>
+  <button type="button" data-contact-copy="wechat">一键复制微信号</button>
+  <button type="button" data-contact-copy="email">复制邮箱</button>
+</div>
+            <button class="studio-reel-cta" type="button" id="studio-reel-open">▶ 15s 编导高光速览</button>
             <a class="avatar-link" href="#avatar-resume-title">向下看履历 <span aria-hidden="true">↓</span></a>
           </div>
         </div>
@@ -308,405 +316,291 @@
       </div>
     </section>
 
-    <section class="profile-overview" id="profile" aria-labelledby="profile-title">
-      <div class="shell">
-        <header class="chapter-heading">
-          <div><p class="chapter-kicker">01 / PROFILE</p><h2 class="section-title" id="profile-title">关于我</h2></div>
-          <p>我在北京做个人 IP 和内容创作。工作之外，我喜欢旅行、火锅、拍小动物和收藏手办。</p>
-        </header>
-        <div class="profile-overview-grid">
-          <section class="profile-frame" id="profile-frame" aria-labelledby="profile-frame-name">
-            <div class="identity-mirrors" aria-hidden="true"></div>
-            <div class="identity-window">
-              <div class="identity-toolbar" aria-hidden="true">
-                <span class="identity-lights"><i></i><i></i><i></i></span>
-                <svg class="identity-nav" viewBox="0 0 64 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M13 8H3m4-4L3 8l4 4m12-4h10m-4-4 4 4-4 4m26-9a5 5 0 1 0 1 7m-1-9v4h-4"/>
-                </svg>
-                <span class="identity-tab"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3.5" y="7" width="9" height="6" rx="1"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>个人名片</span>
-                <svg class="identity-menu" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="4" r="1.5"/><circle cx="10" cy="10" r="1.5"/><circle cx="10" cy="16" r="1.5"/></svg>
-              </div>
-              <div class="identity-body">
-                <div class="identity-portrait" aria-hidden="true">
-                  <img class="identity-poster" src="assets/avatar/original-eyes/front.jpg" alt="" width="512" height="512" loading="lazy" decoding="async">
-                  <canvas class="identity-canvas"></canvas>
-                  <span class="identity-figure-label">肖像 / PORTRAIT</span>
-                </div>
-                <div class="identity-info">
-                  <p class="identity-label"><span></span>个人名片 / PROFILE</p>
-                  <h2 id="profile-frame-name">赵逸飞</h2>
-                  <p class="identity-roman" aria-hidden="true">ZHAO YIFEI</p>
-                  <dl class="identity-location">
-                    <div><dt>地址</dt><dd>北京</dd></div>
-                    <div aria-hidden="true"><dt>LOCATION</dt><dd>BEIJING</dd></div>
-                  </dl>
-                  <a href="#portfolio-bridge" class="identity-portfolio">作品选段 <span aria-hidden="true">↗</span></a>
-                  <button class="identity-replay" type="button" hidden>重播 <span aria-hidden="true">↻</span></button>
-                </div>
-              </div>
-            </div>
-          </section>
-          <div class="about-layout">
-            <div class="about-note"><span class="quote-mark" aria-hidden="true">“</span><p>无限进步。<br>把每次探索，都变成下一步的起点。</p></div>
-            <div class="profile-grid">
-              <div class="profile-item"><span class="profile-label">CURRENT ROLE / 当前身份</span><span class="profile-value">IP操盘手</span></div>
-              <div class="profile-item"><span class="profile-label">BASED IN / 所在城市</span><span class="profile-value">北京 <small>CHINA</small></span></div>
-              <div class="profile-item"><span class="profile-label">OFF THE CLOCK / 兴趣爱好</span><div class="interest-tags"><span>火锅</span><span>旅游</span><span>拍小动物</span><span>收藏手办</span></div></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <div class="pf-middle">
+<section class="pf-section" id="achievements" aria-labelledby="achievements-title"><div class="shell">
+<span class="studio-watermark" aria-hidden="true">01</span>
+<header class="pf-head">
+  <span class="pf-num" aria-hidden="true">01<small>SEQ</small></span>
+  <h2 id="achievements-title" class="pf-title"><span>战绩与操盘账号</span></h2>
+  <div class="pf-head-note"><span lang="en">ACCOUNT PERFORMANCE</span><p>从账号增长、内容产出到可复用的选题资产。</p></div>
+</header>
+<div class="pf-metrics">
+  <article class="pf-account pf-account-main" data-spotlight><span class="pf-reticle" aria-hidden="true"></span><figure class="pf-account-cover"><img src="assets/portfolio/editorial/mia-avatar.webp" alt="北大千千妈妈 Mia真实头像" width="128" height="128" loading="lazy" decoding="async"></figure><div class="pf-account-text"><span class="pf-role-badge">核心操盘 IP</span><h3>北大千千妈妈 <span class="pf-account-name" lang="en">Mia</span></h3><p class="pf-tag">家庭英语启蒙 · 小学规划</p><p>短视频选题、脚本、分镜、实拍与剪辑。围绕家长选品和使用问题持续建设内容。</p></div></article>
+  <article class="pf-meter pf-meter-growth" data-spotlight><span class="pf-reticle" aria-hidden="true"></span><span class="pf-meter-label" lang="en">ACCOUNT GROWTH</span><p class="pf-stat"><span>突破</span> <strong data-count-target="30">30</strong> 万粉</p><p>Mia 项目 · 账号阶段成果</p><figure class="studio-spark" data-studio-chart>
+  <svg viewBox="0 0 290 65" role="img" aria-label="已核实粉丝里程碑，约27万到突破30万">
+    <path class="studio-chart-grid" d="M8 20H282M8 44H282M8 61H282"/>
+    <path class="studio-spark-fill" d="M12 52 L276 13 V61 H12 Z"/>
+    <path class="studio-spark-line" pathLength="1" d="M12 52 L276 13"/>
+    <circle cx="12" cy="52" r="3"/><circle cx="276" cy="13" r="4"/>
+  </svg>
+  <figcaption><span data-tip="任职期里程碑起点，约 27 万" tabindex="0">27 万</span><span data-tip="2025 年 11 月突破 30 万" tabindex="0">2025.11 · 30 万</span></figcaption>
+</figure></article><article class="pf-meter pf-meter-output" data-spotlight><span class="pf-reticle" aria-hidden="true"></span><span class="pf-meter-label" lang="en">MONTHLY OUTPUT</span><p class="pf-stat"><span>月均</span> <strong data-count-target="20">20</strong> 条</p><p>Mia 项目 · 短视频产出</p><figure class="studio-output-mark" data-studio-chart tabindex="0" data-tip="月均产出 20 条，每格代表一条">
+<svg viewBox="0 0 180 30" aria-hidden="true"><rect x="2" y="5" width="4" height="20" rx="1"/><rect x="11" y="5" width="4" height="20" rx="1"/><rect x="20" y="5" width="4" height="20" rx="1"/><rect x="29" y="5" width="4" height="20" rx="1"/><rect x="38" y="5" width="4" height="20" rx="1"/><rect x="47" y="5" width="4" height="20" rx="1"/><rect x="56" y="5" width="4" height="20" rx="1"/><rect x="65" y="5" width="4" height="20" rx="1"/><rect x="74" y="5" width="4" height="20" rx="1"/><rect x="83" y="5" width="4" height="20" rx="1"/><rect x="92" y="5" width="4" height="20" rx="1"/><rect x="101" y="5" width="4" height="20" rx="1"/><rect x="110" y="5" width="4" height="20" rx="1"/><rect x="119" y="5" width="4" height="20" rx="1"/><rect x="128" y="5" width="4" height="20" rx="1"/><rect x="137" y="5" width="4" height="20" rx="1"/><rect x="146" y="5" width="4" height="20" rx="1"/><rect x="155" y="5" width="4" height="20" rx="1"/><rect x="164" y="5" width="4" height="20" rx="1"/><rect x="173" y="5" width="4" height="20" rx="1"/></svg><figcaption>每格 1 条 · 月均标尺</figcaption></figure></article><article class="pf-meter pf-meter-library" data-spotlight><span class="pf-reticle" aria-hidden="true"></span><span class="pf-meter-label" lang="en">KNOWLEDGE BASE</span><p class="pf-stat"><span>自建飞书</span><strong>五库</strong></p><p>Mia 项目 · 选题、钩子、成交理由、知识点、观点</p></article>
+</div>
+<div class="pf-matrix"><h3 class="pf-subhead">账号矩阵</h3><div class="pf-accounts"><article class="pf-account" data-spotlight><div class="pf-account-cover"><img src="assets/portfolio/editorial/wang-avatar.webp" alt="学霸老王讲真话真实头像" width="128" height="128" loading="lazy" decoding="async"></div><div class="pf-account-text"><h3>学霸老王讲真话</h3><p class="pf-tag">学习规划 · 教育消费</p><p>策划真人口播与资源清单，参与高收藏作品制作。</p></div></article><article class="pf-account" data-spotlight><div class="pf-account-cover"><img src="assets/portfolio/editorial/hu-avatar.webp" alt="北大胡源讲数学真实头像" width="128" height="128" loading="lazy" decoding="async"></div><div class="pf-account-text"><h3>北大胡源讲数学</h3><p class="pf-tag">高中数学 · 名师 IP</p><p>围绕团队选题撰写名师人设稿和短视频引流稿。</p></div></article></div></div>
+<div class="studio-account-weight" data-studio-chart aria-label="三段账号经历的任职月数占比">
+  <div><strong>账号经历占比</strong><small>按简历月份计，含首尾月</small></div>
+  <div class="studio-weights"><span tabindex="0" data-tip="Mia｜13 个月" style="--weight:13" class="studio-weight-segment"><b>Mia</b><span>13 月</span></span><span tabindex="0" data-tip="学霸老王｜15 个月" style="--weight:15" class="studio-weight-segment"><b>学霸老王</b><span>15 月</span></span><span tabindex="0" data-tip="北大胡源｜11 个月" style="--weight:11" class="studio-weight-segment"><b>北大胡源</b><span>11 月</span></span></div>
+</div>
+<div class="pf-marquee">
+  <button class="pf-marquee-toggle" type="button" aria-label="暂停能力索引滚动"><span aria-hidden="true">Ⅱ</span></button>
+  <div class="pf-marquee-window"><div class="pf-marquee-track">
+    <ul aria-label="核心能力"><li>竞品拆解</li><li>开场钩子</li><li>实景任务</li><li>拍前合规</li><li>AI 工作流</li></ul><ul aria-hidden="true"><li>竞品拆解</li><li>开场钩子</li><li>实景任务</li><li>拍前合规</li><li>AI 工作流</li></ul>
+  </div></div>
+</div>
+</div></section><section class="pf-section" id="highlights" aria-labelledby="highlights-title"><div class="shell">
+<span class="studio-watermark" aria-hidden="true">02</span>
+<header class="pf-head">
+  <span class="pf-num" aria-hidden="true">02<small>SEQ</small></span>
+  <h2 id="highlights-title" class="pf-title"><span>爆款作品与编导拆解</span></h2>
+  <div class="pf-head-note"><span lang="en">SELECTED CASES</span><p>把选题判断、开场设计和内容承接放回作品里看。</p></div>
+</header>
+<span id="portfolio-bridge" class="pf-anchor" aria-hidden="true"></span>
+<div class="pf-showcase" role="region" aria-roledescription="轮播" aria-label="导演片单" tabindex="0">
+<div class="pf-showcase-stage">
+<div class="pf-screen-meta"><span><i></i> MIA / WORKS</span><span id="pf-screen-index" aria-hidden="true"></span></div>
+<button type="button" class="pf-carousel-arrow prev" aria-label="上一条">←</button>
+<div class="pf-covers"></div>
+<template id="pf-cover-template"><button class="pf-cover" type="button">
+  <span class="pf-cover-visual"></span><span class="pf-reticle" aria-hidden="true"></span><span class="pf-cover-badge" aria-hidden="true"></span>
+</button></template>
+<button type="button" class="pf-carousel-arrow next" aria-label="下一条">→</button>
+</div>
+<div class="pf-dots" aria-label="选看片段"></div>
+<div class="pf-carousel-caption" aria-live="polite"><p id="pf-slide-label"></p><h3 id="pf-slide-title"></h3><p id="pf-slide-metric"></p></div>
+<div class="pf-carousel-actions"><button data-magnetic class="pf-primary" id="pf-open-review" type="button">查看编导复盘 <span aria-hidden="true">→</span></button></div>
+</div>
+<dialog id="pf-review" class="pf-review" aria-labelledby="pf-review-title">
+<div class="pf-dialog-layout">
+<aside class="pf-review-nav" aria-label="复盘目录">
+<div><h3>案例复盘</h3><div class="pf-case-list"></div></div>
+<div><h3>本篇目录</h3><div class="pf-chapter-list"><button type="button" data-case-chapter="0">选题切入点</button><button type="button" data-case-chapter="1">受众痛点</button><button type="button" data-case-chapter="2">开头黄金钩子</button><button type="button" data-case-chapter="3">情绪与功能价值</button><button type="button" data-case-chapter="4">变现动作</button></div></div>
+</aside>
+<div class="pf-review-main">
+<header class="pf-review-top"><span id="pf-review-tag"></span><button id="pf-review-close" type="button" aria-label="关闭编导复盘">×</button></header>
+<div class="pf-review-pane">
+<div class="pf-review-player-column" hidden></div>
+<div class="pf-review-scroll" tabindex="0">
+<div class="pf-review-lead"><div><h2 id="pf-review-title"></h2><p id="pf-review-intro"></p><p id="pf-review-credit"></p></div>
+<figure id="pf-review-visual">
+  <div class="pf-review-media">
+    <img id="pf-review-cover" alt="" width="1056" height="594" hidden>
+    <span id="pf-review-media-status" class="pf-media-unavailable" hidden><span>原片待补</span></span>
+    <a id="pf-review-play" class="pf-review-play" aria-label="观看完整成片" target="_blank" rel="noopener" hidden><span aria-hidden="true">▶</span></a>
+    <video id="pf-review-player" playsinline preload="metadata" aria-hidden="true" tabindex="-1" hidden></video>
 
-    <section class="profile-vibe" id="profile-vibe" aria-labelledby="profile-vibe-title">
-      <div class="chapter-heading vibe-heading">
-        <div><p class="chapter-kicker">02 / VIBE</p><p class="vibe-heading-title">让角色动起来</p></div>
-        <p>从桌面上的手办，到屏幕里的小动作。</p>
+  </div>
+<div class="studio-review-controls" id="studio-review-controls" hidden><div class="studio-controls">
+  <button type="button" data-screen-play aria-label="播放">▶</button>
+  <label class="studio-scrub"><span class="studio-sr">播放进度</span><input data-screen-seek type="range" min="0" max="100" step=".1" value="0"></label>
+  <span data-screen-clock class="studio-clock">00:00</span>
+  <button type="button" data-screen-mute aria-label="静音">静音</button>
+</div></div>
+</figure>
+</div>
+<div class="pf-review-data"><span id="pf-review-data-label"></span><ul id="pf-review-metric"></ul><div id="studio-review-ratio" class="studio-review-ratio"></div></div>
+<section class="pf-chapter" id="pf-review-section-0"><h3>选题切入点</h3><div class="pf-chapter-copy"></div></section><section class="pf-chapter" id="pf-review-section-1"><h3>受众痛点</h3><div class="pf-chapter-copy"></div></section><section class="pf-chapter" id="pf-review-section-2"><h3>开头黄金钩子</h3><div class="pf-chapter-copy"></div></section><section class="pf-chapter" id="pf-review-section-3"><h3>情绪与功能价值</h3><div class="pf-chapter-copy"></div></section><section class="pf-chapter" id="pf-review-section-4"><h3>变现动作</h3><div class="pf-chapter-copy"></div></section><div class="pf-review-actions" aria-label="案例资料">
+  <a id="pf-watch-full" class="pf-review-action pf-watch" target="_blank" rel="noopener" hidden>观看完整成片 ↗</a>
+  <span id="pf-full-unavailable" class="pf-review-action pf-watch-unavailable" hidden>完整成片暂未收录</span>
+  <a id="pf-view-feishu" class="pf-review-action" target="_blank" rel="noopener">查看飞书原文档复盘 ↗</a>
+</div>
+<nav id="pf-review-sources" aria-label="其他案例来源"></nav></div>
+</div></div></div></dialog></div></section><section class="pf-section" id="pipeline" aria-labelledby="pipeline-title"><div class="shell">
+<span class="studio-watermark" aria-hidden="true">03</span>
+<header class="pf-head">
+  <span class="pf-num" aria-hidden="true">03<small>SEQ</small></span>
+  <h2 id="pipeline-title" class="pf-title"><span>IP 操盘全链路</span></h2>
+  <div class="pf-head-note"><span lang="en">PRODUCTION PIPELINE</span><p>从市场判断到拍摄交付，用过程材料呈现每一步。</p></div>
+</header>
+<div class="pf-workflow">
+  <nav class="pf-workflow-index" aria-label="操盘流程索引">
+    <div class="pf-workflow-index-head"><span lang="en">WORKFLOW</span><span id="pf-workflow-count">01 / 04</span></div>
+    <div class="pf-workflow-progress" aria-hidden="true"><span></span></div>
+    <a href="#pf-workflow-1" aria-current="location"><span>01</span><strong>市场与竞品</strong><span aria-hidden="true">↗</span></a><a href="#pf-workflow-2"><span>02</span><strong>策划与生产</strong><span aria-hidden="true">↗</span></a><a href="#pf-workflow-3"><span>03</span><strong>商业变现闭环</strong><span aria-hidden="true">↗</span></a><a href="#pf-workflow-4"><span>04</span><strong>内容资产库</strong><span aria-hidden="true">↗</span></a>
+  </nav>
+  <div class="pf-workflow-panels"><article id="pf-workflow-1" class="pf-workflow-step">
+  <header><span lang="en">01 / MARKET & AUDIENCE</span><h3>市场与竞品</h3></header>
+<div class="pf-workflow-body"><div class="studio-viz studio-audience" data-studio-chart>
+  <header class="studio-viz-head"><h4>受众地域分布</h4><button class="studio-evidence " type="button" data-lightbox data-title="受众画像" data-kind="项目材料" data-description=""><img src="assets/portfolio/audience.webp" alt="受众画像" loading="lazy" decoding="async"  hidden><span>查看项目凭证 ↗</span></button></header>
+  <div class="studio-chart-split">
+    <div><div class="studio-meter-chart"><div class="studio-meter-row" tabindex="0" data-tip="广东 · 8.66%"><span>广东</span><i style="--bar:0.86600"><b></b></i><strong>8.66%</strong></div><div class="studio-meter-row" tabindex="0" data-tip="山东 · 8.34%"><span>山东</span><i style="--bar:0.83400"><b></b></i><strong>8.34%</strong></div><div class="studio-meter-row" tabindex="0" data-tip="江苏 · 7.44%"><span>江苏</span><i style="--bar:0.74400"><b></b></i><strong>7.44%</strong></div><div class="studio-meter-row" tabindex="0" data-tip="河南 · 6.9%"><span>河南</span><i style="--bar:0.69000"><b></b></i><strong>6.9%</strong></div><div class="studio-meter-row" tabindex="0" data-tip="河北 · 5.3%"><span>河北</span><i style="--bar:0.53000"><b></b></i><strong>5.3%</strong></div><div class="studio-meter-row" tabindex="0" data-tip="浙江 · 5.16%"><span>浙江</span><i style="--bar:0.51600"><b></b></i><strong>5.16%</strong></div><div class="studio-meter-row" tabindex="0" data-tip="陕西 · 5.12%"><span>陕西</span><i style="--bar:0.51200"><b></b></i><strong>5.12%</strong></div></div><p class="studio-chart-note">后台截图可见的七个省份 · 标尺 0–10%</p></div>
+    <aside class="studio-audience-note"><span class="studio-mini">受众特征</span><strong>31–40 岁居首</strong><p>女性占多数。按家长遇到的选择与使用问题拆选题。</p><ul class="studio-types"><li>低价引流</li><li>直播主力变现</li><li>自有 App 复购</li><li>全网分销</li></ul><button class="studio-evidence " type="button" data-lightbox data-title="竞品账号分析" data-kind="飞书多维表格" data-description="自原表提取的竞品账号记录，保留研究时的作品数、粉丝量、点赞量和分享量。"><img src="assets/portfolio/editorial/competitor-base-thumb.webp" data-zoom-src="assets/portfolio/editorial/competitor-base.webp" alt="竞品账号分析多维表格节选" loading="lazy" decoding="async"  hidden><span>对照竞品原表 ↗</span></button></aside>
+  </div>
+</div></div>
+</article><article id="pf-workflow-2" class="pf-workflow-step">
+  <header><span lang="en">02 / PLANNING & PRODUCTION</span><h3>策划与生产</h3></header>
+<div class="pf-workflow-body"><div class="studio-viz" data-studio-chart>
+  <header class="studio-viz-head"><h4>从选题到交付</h4><button class="studio-evidence " type="button" data-lightbox data-title="文案分镜脚本" data-kind="项目材料" data-description=""><img src="assets/portfolio/script.webp" alt="文案分镜脚本" loading="lazy" decoding="async"  hidden><span>查看项目凭证 ↗</span></button></header>
+  <ol class="studio-plan" aria-label="策划与生产四步">
+    <li class="studio-plan-node">
+      <div class="studio-plan-step"><span>01</span><strong>受众与选题</strong></div>
+      <p>从市场热点和同行评论里找家长反复问的问题，按 IP 口吻筛选切口。</p>
+      <dl><dt>选题清单</dt><dd>目标家长 · 核心痛点</dd></dl>
+      <button class="studio-evidence " type="button" data-lightbox data-title="选题库" data-kind="项目材料" data-description=""><img src="assets/portfolio/topics.webp" alt="选题库" loading="lazy" decoding="async"  hidden><span>查看凭证 ↗</span></button>
+    </li>
+    <li class="studio-plan-node">
+      <div class="studio-plan-step"><span>02</span><strong>内容结构</strong></div>
+      <p>先定开头要回答的问题，再按家长的使用场景铺开正文。</p>
+      <dl><dt>内容大纲</dt><dd>开场钩子 · 信息顺序</dd></dl>
+      <button class="studio-evidence " type="button" data-lightbox data-title="内容大纲" data-kind="项目材料" data-description=""><img src="assets/portfolio/brief.webp" alt="内容大纲" loading="lazy" decoding="async"  hidden><span>查看凭证 ↗</span></button>
+    </li>
+    <li class="studio-plan-node">
+      <div class="studio-plan-step"><span>03</span><strong>文案与分镜</strong></div>
+      <p>逐段确定由谁讲、镜头拍什么、哪些信息交给字幕。</p>
+      <dl><dt>可拍脚本</dt><dd>口播原话 · 景别 · 字幕</dd></dl>
+      <button class="studio-evidence " type="button" data-lightbox data-title="文案分镜脚本" data-kind="项目材料" data-description=""><img src="assets/portfolio/script.webp" alt="文案分镜脚本" loading="lazy" decoding="async"  hidden><span>查看凭证 ↗</span></button>
+    </li>
+    <li class="studio-plan-node">
+      <div class="studio-plan-step"><span>04</span><strong>拍前与交付</strong></div>
+      <p>拍前复核效果承诺、绝对化表达与引流话术，拍后归档可复用镜头。</p>
+      <dl><dt>拍前核对与归档</dt><dd>表达风险 · 素材清单</dd></dl>
+      <button class="studio-evidence " type="button" data-lightbox data-title="拍摄素材库" data-kind="项目材料" data-description=""><img src="assets/portfolio/footage.webp" alt="拍摄素材库" loading="lazy" decoding="async"  hidden><span>查看凭证 ↗</span></button>
+    </li>
+  </ol>
+</div></div>
+</article><article id="pf-workflow-3" class="pf-workflow-step">
+  <header><span lang="en">03 / CONVERSION</span><h3>商业变现闭环</h3></header>
+<div class="pf-workflow-body"><div class="studio-viz" data-studio-chart>
+  <header class="studio-viz-head"><h4>短视频到成交</h4><button class="studio-evidence " type="button" data-lightbox data-title="短视频变现漏斗" data-kind="项目材料" data-description=""><img src="assets/portfolio/funnel.webp" alt="短视频变现漏斗" loading="lazy" decoding="async"  hidden><span>查看项目凭证 ↗</span></button></header>
+  <div class="studio-chart-split studio-conversion">
+    <div class="studio-funnel">
+      <div tabindex="0" data-tip="负责选题、文案及表达设计">公域流量</div>
+      <div tabindex="0" data-tip="用清单、操作示范和实景表达建立信任">干货信任</div>
+      <div tabindex="0" data-tip="账号团队承接直播、商品卡和咨询">直播 / 商品卡</div>
+    </div>
+    <aside class="studio-audience-note"><span class="studio-mini">前端内容</span><strong>先把产品使用场景讲明白</strong><p>评论区继续承接问题，直播、商品卡及后续咨询由账号团队负责。</p><p class="studio-chart-note">路径示意 · 不含转化率</p><button class="studio-evidence " type="button" data-lightbox data-title="教培短视频变现链路" data-kind="项目材料" data-description=""><img src="assets/portfolio/conversion.webp" alt="教培短视频变现链路" loading="lazy" decoding="async"  hidden><span>查看完整链路 ↗</span></button></aside>
+  </div>
+</div></div>
+</article><article id="pf-workflow-4" class="pf-workflow-step">
+  <header><span lang="en">04 / CONTENT LIBRARY</span><h3>内容资产库</h3></header>
+<div class="pf-workflow-body"><div class="studio-viz" data-studio-chart>
+  <header class="studio-viz-head"><h4>「逸飞的库」资产分布</h4><button class="studio-evidence " type="button" data-lightbox
+      data-title="飞书资产库目录" data-kind="飞书《逸飞的库》"
+      data-description="飞书同步索引里的选题、钩子、观点、知识和成交目录。"><img src="assets/portfolio/editorial/library-directory-thumb.webp"
+        data-zoom-src="assets/portfolio/editorial/library-directory.webp" alt="飞书《逸飞的库》五类素材目录" loading="lazy" decoding="async" hidden><span>查看项目凭证 ↗</span></button></header>
+  <div class="studio-chart-split">
+    <div><div class="studio-meter-chart"><div class="studio-meter-row" tabindex="0" data-tip="选题库 · 58 条"><span>选题库</span><i style="--bar:0.96667"><b></b></i><strong>58 条</strong></div><div class="studio-meter-row" tabindex="0" data-tip="钩子库 · 57 条"><span>钩子库</span><i style="--bar:0.95000"><b></b></i><strong>57 条</strong></div><div class="studio-meter-row" tabindex="0" data-tip="观点库 · 58 条"><span>观点库</span><i style="--bar:0.96667"><b></b></i><strong>58 条</strong></div><div class="studio-meter-row" tabindex="0" data-tip="知识库 · 42 条"><span>知识库</span><i style="--bar:0.70000"><b></b></i><strong>42 条</strong></div><div class="studio-meter-row" tabindex="0" data-tip="成交库 · 49 条"><span>成交库</span><i style="--bar:0.81667"><b></b></i><strong>49 条</strong></div></div><p class="studio-chart-note">飞书同步索引 · 各栏分别计数</p></div>
+    <aside class="studio-audience-note"><span class="studio-mini">同一条素材</span><strong>校内英语跟不上</strong><ol class="studio-library-sample"><li><b>选题</b> 当下优先练什么</li><li><b>钩子</b> 开头点名家长的处境</li><li><b>成交理由</b> 讲清课程交付与日常安排</li></ol></aside>
+  </div>
+</div></div>
+</article></div>
+</div></div></section><section class="pf-section" id="ai-tools" aria-labelledby="ai-tools-title"><div class="shell">
+<span class="studio-watermark" aria-hidden="true">04</span>
+<header class="pf-head">
+  <span class="pf-num" aria-hidden="true">04<small>SEQ</small></span>
+  <h2 id="ai-tools-title" class="pf-title"><span>AI 提效与方法论</span></h2>
+  <div class="pf-head-note"><span lang="en">WORKFLOW LAB</span><p>让选题、文案和视觉试稿变成可以复用的工作流。</p></div>
+</header>
+<div class="pf-ai-grid"><div class="pf-tech-list">
+<article class="pf-tech-entry" data-active="true">
+  <button data-spotlight class="pf-tech" data-tech-index="0" type="button" aria-expanded="true" aria-controls="pf-tech-panel-1">
+    <span class="studio-tool-mark" aria-hidden="true"></span>
+    <span class="pf-tech-copy"><span class="pf-tech-id" lang="en">TOOL / 01</span><strong>AI 小工具工作台</strong><span class="pf-tech-copy-line">从调研里确定标题、开场和脚本初稿。</span></span>
+    <span class="pf-tech-arrow" aria-hidden="true">⌄</span>
+  </button>
+  <div class="pf-tech-expand" id="pf-tech-panel-1">
+    <div class="pf-tech-expand-clip">
+      <div class="pf-tech-detail">
+        <ol><li><span class="pf-tech-step-num" aria-hidden="true">01</span><div><strong>输入家长问题</strong><p>列清家长遇到的事、视频要回答的问题和账号的说话风格。</p></div></li><li><span class="pf-tech-step-num" aria-hidden="true">02</span><div><strong>匹配钩子并自查</strong><p>对照热点、同行评论和 IP 语气试开场，检查效果承诺和引流表达。</p></div></li><li><span class="pf-tech-step-num" aria-hidden="true">03</span><div><strong>输出大纲和初稿</strong><p>生成可拍的大纲和脚本初稿，按拍摄任务整理分镜，由人工审定。</p></div></li></ol>
+        <div class="pf-tech-detail-footer"><strong class="pf-tech-result">选题到初稿 5h → 1h</strong><button type="button" class="studio-evidence pf-tech-source" data-lightbox data-title="AI 工作台框架" data-kind="工作流资料" data-description="大纲转笔记的编辑和预览界面"><img src="assets/portfolio/editorial/workbench-full.webp" alt="AI 工作台框架" hidden><span>查看工作台凭证 ↗</span></button></div>
       </div>
-      <div class="vibe-stage">
-        <h2 class="vibe-title" id="profile-vibe-title" aria-label="Vibe">
-          <span aria-hidden="true">V</span><span aria-hidden="true">I</span><span aria-hidden="true">B</span><span aria-hidden="true">E</span>
-        </h2>
-        <div class="vibe-character" aria-hidden="true">
-          <div class="vibe-mirror">
-            <img class="vibe-portrait" src="assets/profile-vibe/yifei.webp" width="1672" height="941"
-                 data-eyes="785,310,32,9,.07;912,307,32,9,-.08" alt="" loading="lazy" decoding="async">
-            <canvas class="vibe-eyes"></canvas>
-          </div>
-        </div>
-        <img class="vibe-prop vibe-prop--eye" src="assets/profile-vibe/plush-eye.webp" alt="" loading="lazy" decoding="async">
-        <img class="vibe-prop vibe-prop--pixel" src="assets/profile-vibe/pixel-pal.webp" alt="" loading="lazy" decoding="async">
+    </div>
+  </div>
+</article>
+<article class="pf-tech-entry" data-active="false">
+  <button data-spotlight class="pf-tech" data-tech-index="1" type="button" aria-expanded="false" aria-controls="pf-tech-panel-2">
+    <span class="studio-tool-mark" aria-hidden="true"></span>
+    <span class="pf-tech-copy"><span class="pf-tech-id" lang="en">TOOL / 02</span><strong>方法论沉淀</strong><span class="pf-tech-copy-line">把一条内容拆成下次还能用的制作步骤。</span></span>
+    <span class="pf-tech-arrow" aria-hidden="true">⌄</span>
+  </button>
+  <div class="pf-tech-expand" id="pf-tech-panel-2" inert>
+    <div class="pf-tech-expand-clip">
+      <div class="pf-tech-detail">
+        <ol><li><span class="pf-tech-step-num" aria-hidden="true">01</span><div><strong>拆出执行顺序</strong><p>从《分级阅读第一周》大纲提取先选书、再试读、最后复盘的顺序。</p></div></li><li><span class="pf-tech-step-num" aria-hidden="true">02</span><div><strong>把步骤写进镜头</strong><p>每一步写清观众要看到什么、口播要解释什么。</p></div></li><li><span class="pf-tech-step-num" aria-hidden="true">03</span><div><strong>按反馈调整</strong><p>用收藏、转发和家长追问判断哪些步骤值得留，哪些还要补讲。</p></div></li></ol>
+        <div class="pf-tech-detail-footer"><button type="button" class="studio-evidence pf-tech-source" data-lightbox data-title="分级阅读第一周" data-kind="工作流资料" data-description="手写大纲笔记"><img src="assets/portfolio/editorial/reading-full.webp" alt="分级阅读第一周" hidden><span>查看手写笔记 ↗</span></button></div>
       </div>
-      <div class="vibe-caption">
-        <p>赵逸飞 <span aria-hidden="true">/</span> 个人 IP 与内容创作</p>
-        <button class="portfolio-cue vibe-work-cue" type="button" data-lightbox data-title="兜帽角色近景" data-kind="角色 · 材质" data-description="深苔色兜帽、细链和一处暖色点缀，放大后能看到手塑的纹理。">
-          <img src="assets/works/eagle-green/hooded-figure.webp" alt="戴深苔色兜帽和金属链饰的黏土角色近景" aria-hidden="true" loading="lazy" decoding="async"><span>角色造型 <span aria-hidden="true">↗</span></span>
-        </button>
-        <button class="vibe-play" type="button" hidden>重播动画 <span aria-hidden="true">↻</span></button>
+    </div>
+  </div>
+</article>
+<article class="pf-tech-entry" data-active="false">
+  <button data-spotlight class="pf-tech" data-tech-index="2" type="button" aria-expanded="false" aria-controls="pf-tech-panel-3">
+    <span class="studio-tool-mark" aria-hidden="true"></span>
+    <span class="pf-tech-copy"><span class="pf-tech-id" lang="en">TOOL / 03</span><strong>个人 AI 知识库</strong><span class="pf-tech-copy-line">把调研和复盘沉淀成写下一条时能检索的材料。</span></span>
+    <span class="pf-tech-arrow" aria-hidden="true">⌄</span>
+  </button>
+  <div class="pf-tech-expand" id="pf-tech-panel-3" inert>
+    <div class="pf-tech-expand-clip">
+      <div class="pf-tech-detail">
+        <ol><li><span class="pf-tech-step-num" aria-hidden="true">01</span><div><strong>按用途入库</strong><p>把选题、钩子、成交理由、知识点和观点归入飞书五库。</p></div></li><li><span class="pf-tech-step-num" aria-hidden="true">02</span><div><strong>按场景查找</strong><p>在 Obsidian 串联账号、家长问题与案例，写稿前先找已核实材料。</p></div></li><li><span class="pf-tech-step-num" aria-hidden="true">03</span><div><strong>定稿后回写</strong><p>保留能复用的写法、素材出处与修改原因，方便下次查证。</p></div></li></ol>
+        <div class="pf-tech-detail-footer"><button type="button" class="studio-evidence pf-tech-source" data-lightbox data-title="飞书知识库" data-kind="工作流资料" data-description="短视频与 AI 工具资料沉淀"><img src="assets/portfolio/editorial/knowledge-full.webp" alt="飞书知识库" hidden><span>查看知识库凭证 ↗</span></button></div>
       </div>
-    </section>
-
-    <div class="ticker" aria-label="无限进步，持续探索">
-      <div class="ticker-track"><span>无限进步 <b>·</b> IP操盘手 <b>·</b> 北京 <b>·</b> 火锅与旅行 <b>·</b> 无限进步 <b>·</b> IP操盘手 <b>·</b> 北京 <b>·</b> 火锅与旅行 <b>✳</b></span><span aria-hidden="true">无限进步 <b>·</b> IP操盘手 <b>·</b> 北京 <b>·</b> 火锅与旅行 <b>·</b> 无限进步 <b>·</b> IP操盘手 <b>·</b> 北京 <b>·</b> 火锅与旅行 <b>✳</b></span></div>
+    </div>
+  </div>
+</article>
+</div>
+<div class="studio-flow-column">
+  <section class="studio-flow-board" data-studio-chart aria-labelledby="studio-flow-title">
+    <header class="studio-viz-head"><h4 id="studio-flow-title">节点工作流</h4></header>
+      <div class="studio-flow-view" data-flow-view="0"><div class="studio-flow-paper"><div class="studio-node-line"><svg class="studio-flow-wires" viewBox="0 0 360 40" preserveAspectRatio="none" aria-hidden="true"><path d="M28 20H331"/><path class="studio-wire-pulse" d="M28 20H331"/></svg><button type="button" class="studio-node" data-flow-node data-flow-note="先写明这条视频要解决的家长问题、受众和账号口吻。" aria-pressed="true"><span>01</span><strong>痛点输入</strong></button><button type="button" class="studio-node" data-flow-node data-flow-note="对照热点和同行评论试写开场，检查效果承诺和引流表达。" aria-pressed="false"><span>02</span><strong>AI 钩子 / 合规</strong></button><button type="button" class="studio-node" data-flow-node data-flow-note="输出初稿和镜头任务，拍摄前由人工审定。" aria-pressed="false"><span>03</span><strong>分镜大纲</strong></button></div><p class="studio-node-detail" aria-live="polite">先写明这条视频要解决的家长问题、受众和账号口吻。</p></div></div>
+      <div class="studio-flow-view" data-flow-view="1" hidden><div class="studio-flow-paper"><div class="studio-node-line"><svg class="studio-flow-wires" viewBox="0 0 360 40" preserveAspectRatio="none" aria-hidden="true"><path d="M28 20H331"/><path class="studio-wire-pulse" d="M28 20H331"/></svg><button type="button" class="studio-node" data-flow-node data-flow-note="从分级阅读大纲里提取选书、试读和复盘三个步骤。" aria-pressed="true"><span>01</span><strong>拆出步骤</strong></button><button type="button" class="studio-node" data-flow-node data-flow-note="分清哪些要口播解释，哪些靠实物图示传达。" aria-pressed="false"><span>02</span><strong>写进镜头</strong></button><button type="button" class="studio-node" data-flow-node data-flow-note="按收藏、转发和家长追问调整下一条要补讲的内容。" aria-pressed="false"><span>03</span><strong>反馈复盘</strong></button></div><p class="studio-node-detail" aria-live="polite">从分级阅读大纲里提取选书、试读和复盘三个步骤。</p></div></div>
+      <div class="studio-flow-view" data-flow-view="2" hidden><div class="studio-flow-paper"><div class="studio-node-line"><svg class="studio-flow-wires" viewBox="0 0 360 40" preserveAspectRatio="none" aria-hidden="true"><path d="M28 20H331"/><path class="studio-wire-pulse" d="M28 20H331"/></svg><button type="button" class="studio-node" data-flow-node data-flow-note="把选题、钩子、成交理由、知识点和观点归库。" aria-pressed="true"><span>01</span><strong>五库归档</strong></button><button type="button" class="studio-node" data-flow-node data-flow-note="按账号、家长问题和使用场景回看已有素材。" aria-pressed="false"><span>02</span><strong>按场景检索</strong></button><button type="button" class="studio-node" data-flow-node data-flow-note="保留通过的写法、出处和修改原因。" aria-pressed="false"><span>03</span><strong>定稿回写</strong></button></div><p class="studio-node-detail" aria-live="polite">把选题、钩子、成交理由、知识点和观点归库。</p></div></div>
+  </section>
+  <section class="pf-stack studio-flow-deck" aria-label="工作台预览与凭证">
+    <div class="studio-deck-head">
+      <h4 class="studio-preview-caption" id="pf-stack-caption" aria-live="polite">AI 工作台框架</h4>
+      <button class="pf-stack-zoom studio-flow-evidence" type="button" data-lightbox data-title="AI 工作台框架" data-kind="工作流资料" data-description="大纲转笔记的编辑和预览界面">查看项目凭证 ↗</button>
+    </div>
+    <div class="pf-stack-stage">
+      <div class="pf-stack-hit" tabindex="0" role="group" aria-label="资料预览，可拖动或按左右方向键切换">
+        <figure class="pf-stack-card" data-stack-card="0" data-depth="0" data-title="AI 工作台框架" data-description="大纲转笔记的编辑和预览界面"><img src="assets/portfolio/editorial/workbench-preview.webp" data-zoom-src="assets/portfolio/editorial/workbench-full.webp" alt="AI 工作台框架" decoding="async"></figure>
+        <figure class="pf-stack-card" data-stack-card="1" data-depth="1" data-title="分级阅读第一周" data-description="手写大纲笔记"><img src="assets/portfolio/editorial/reading-preview.webp" data-zoom-src="assets/portfolio/editorial/reading-full.webp" alt="分级阅读第一周" decoding="async"></figure>
+        <figure class="pf-stack-card" data-stack-card="2" data-depth="2" data-title="飞书知识库" data-description="短视频与 AI 工具资料沉淀"><img src="assets/portfolio/editorial/knowledge-preview.webp" data-zoom-src="assets/portfolio/editorial/knowledge-full.webp" alt="飞书知识库" decoding="async"></figure>
+      </div>
+    </div>
+    <div class="pf-stack-controls">
+      <button type="button" class="pf-stack-prev" aria-label="上一张工作流卡片">←</button>
+      <span id="pf-stack-count" aria-live="polite">01 / 03</span>
+      <button type="button" class="pf-stack-next" aria-label="下一张工作流卡片">→</button>
+    </div>
+  </section>
+  <figure class="studio-time-comparison" data-studio-chart>
+<header class="studio-viz-head"><h4>单条选题至初稿</h4><strong>节省 80%</strong></header>
+<div class="studio-time-row" tabindex="0" data-tip="调研与初稿，优化前约 5 小时"><span>优化前</span><i style="--bar:1"><b></b></i><strong>5.0h</strong></div>
+<div class="studio-time-row" tabindex="0" data-tip="调研与初稿，优化后约 1 小时"><span>工作流</span><i style="--bar:.2"><b></b></i><strong>1.0h</strong></div>
+</figure></div></div></div></section>
     </div>
 
-    <section class="profile-stories" id="profile-stories" aria-labelledby="profile-stories-title">
-      <div class="shell">
-        <header class="stories-heading">
-          <div><p>03 / STORY NOTES</p><h2 id="profile-stories-title">关于我的三个片段</h2></div>
-          <p>工作台、北京街头，还有下一步。</p>
-        </header>
-        <nav class="story-jumps" aria-label="个人故事导航">
-          <a href="#story-studio"><span>01</span><strong>从灵感到画面</strong><span aria-hidden="true">↓</span></a>
-          <a href="#story-beijing"><span>02</span><strong>北京日常</strong><span aria-hidden="true">↓</span></a>
-          <a href="#story-growth"><span>03</span><strong>无限进步</strong><span aria-hidden="true">↓</span></a>
-        </nav>
-
-        <article class="profile-story story-studio" id="story-studio" data-story="studio" data-selection="0" aria-labelledby="story-studio-title" tabindex="-1">
-          <div class="story-visual">
-            <div class="story-image">
-              <img src="assets/profile-illustrations/01-content-studio.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="黏土形象坐在工作台前看手里的分镜，桌上摆着相机和草图。">
-              <svg class="story-cues studio-frames" viewBox="0 0 1448 1086" aria-hidden="true">
-                <path d="M420 911 649 899 711 971 483 996Z"/>
-                <path d="M700 906 919 900 985 966 762 982Z"/>
-                <path d="M950 894 1146 891 1224 958 1014 974Z"/>
-              </svg>
-            </div>
-          </div>
-          <div class="story-copy">
-            <p class="story-index"><span>01</span> / AT THE DESK</p>
-            <h3 id="story-studio-title">从灵感到画面</h3>
-            <div class="studio-choices" role="group" aria-label="查看创作分镜" hidden>
-              <button type="button" aria-pressed="true" aria-controls="studio-idea">灵感</button>
-              <button type="button" aria-pressed="false" aria-controls="studio-storyboard">分镜</button>
-              <button type="button" aria-pressed="false" aria-controls="studio-finish">成片</button>
-            </div>
-            <div class="studio-panels">
-              <section class="studio-stage" id="studio-idea" aria-labelledby="studio-idea-title">
-                <h4 id="studio-idea-title">火烈鸟怎么戴上了头盔？</h4>
-                <p>我爱拍小动物，也喜欢收藏手办。把骑士的银色头盔戴到火烈鸟头上，两个兴趣就有了一个共同的角色。</p>
-                <div class="studio-stage-links">
-                  <a class="portfolio-cue story-work-cue" href="#lake-work-flamingo" data-studio-work>
-                    <span>看角色特写 <span aria-hidden="true">↗</span></span>
-                  </a>
-                  <a href="#lake-character-process">看角色怎么做 <span aria-hidden="true">↓</span></a>
-                </div>
-              </section>
-              <section class="studio-stage" id="studio-storyboard" aria-labelledby="studio-storyboard-title" hidden>
-                <h4 id="studio-storyboard-title">用三格讲一次相遇</h4>
-                <ol class="studio-shot-list">
-                  <li><a href="#lake-work-scene"><strong>远景</strong><span>看湖岸、骑士和火烈鸟在画面里的位置。</span><span aria-hidden="true">↓</span></a></li>
-                  <li><a href="#lake-work-sketch"><strong>中景</strong><span>在草图里看两位角色怎么隔水对视。</span><span aria-hidden="true">↓</span></a></li>
-                  <li><a href="#lake-work-flamingo"><strong>特写</strong><span>靠近银色头盔，看这个反差从哪来。</span><span aria-hidden="true">↓</span></a></li>
-                </ol>
-                <div class="studio-stage-links">
-                  <a class="portfolio-cue story-work-cue" href="#lake-work-sketch" data-studio-work>
-                    <span>放大分镜草图 <span aria-hidden="true">↗</span></span>
-                  </a>
-                  <a href="#lake-selected">看三张作品选段 <span aria-hidden="true">↓</span></a>
-                </div>
-              </section>
-              <section class="studio-stage" id="studio-finish" aria-labelledby="studio-finish-title" hidden>
-                <h4 id="studio-finish-title">把镜头放到水面边</h4>
-                <p>低机位把骑士、火烈鸟和水里的倒影放进同一张图。苔藓绿留给湖岸，银色头盔和一点粉色把视线带回这次相遇。</p>
-                <div class="studio-stage-links">
-                  <a class="portfolio-cue story-work-cue" href="#lake-work-scene" data-studio-work>
-                    <span>放大完成画面 <span aria-hidden="true">↗</span></span>
-                  </a>
-                  <a href="#lake-series-title">看完整《湖畔奇遇》 <span aria-hidden="true">↓</span></a>
-                </div>
-              </section>
-            </div>
-          </div>
-        </article>
-
-        <div class="stories-pair">
-          <article class="profile-story story-beijing" id="story-beijing" data-story="beijing" aria-labelledby="story-beijing-title" tabindex="-1">
-            <div class="story-visual">
-              <div class="story-image">
-                <img src="assets/profile-illustrations/02-beijing-hutong.webp" width="1448" height="1086" loading="lazy" decoding="async" data-eyes="918,265,21,6,.035;994,260,21,6,-.045" alt="黏土形象站在北京胡同的红门旁，背景是灰砖墙和银杏。">
-                <canvas class="story-eyes" aria-hidden="true"></canvas>
-              </div>
-            </div>
-            <div class="story-copy">
-              <p class="story-index"><span>02</span> / BEIJING</p>
-              <h3 id="story-beijing-title">北京日常</h3>
-              <p>我在北京，喜欢吃火锅，也喜欢到处走走。遇见小动物就顺手拍下来。回到工作台，一只猴子、两杯咖啡也能变成一幕。</p>
-              <ul class="story-destinations" aria-label="从日常跳到作品">
-                <li><a href="#daily-work-reading" data-story-work><span><strong>日常小事</strong><small data-work-title>看午后场景</small></span><span aria-hidden="true">↓</span></a></li>
-                <li><a href="#daily-work-monkey" data-story-work><span><strong>拍小动物</strong><small data-work-title>看猴子角色</small></span><span aria-hidden="true">↓</span></a></li>
-                <li><a href="#daily-work-collection" data-story-work><span><strong>收藏手办</strong><small data-work-title>看手办场景</small></span><span aria-hidden="true">↓</span></a></li>
-              </ul>
-            </div>
-          </article>
-
-          <article class="profile-story story-growth" id="story-growth" data-story="growth" aria-labelledby="story-growth-title" tabindex="-1">
-            <div class="story-visual">
-              <div class="story-image">
-                <img src="assets/profile-illustrations/03-keep-growing.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="黏土形象踏上浅绿和暖白相间的纸质台阶。">
-                <svg class="story-cues growth-trail" viewBox="0 0 1448 1086" aria-hidden="true">
-                  <path d="M680 827H729V702H1018V581H1260"/>
-                  <path class="growth-ink" pathLength="1" d="M680 827H729V702H1018V581H1260"/>
-                  <circle cx="680" cy="827" r="10"/><circle cx="841" cy="702" r="10"/><circle cx="1140" cy="581" r="10"/>
-                </svg>
-              </div>
-            </div>
-            <div class="story-copy">
-              <p class="story-index"><span>03</span> / KEEP GROWING</p>
-              <h3 id="story-growth-title">无限进步</h3>
-              <p>把每次探索，都变成下一步的起点。先记下值得留下的细节，再试着把角色做出来，最后用一张完整画面检验这个想法。</p>
-              <ol class="story-destinations growth-steps" aria-label="我的创作步骤">
-                <li><a href="#lake-work-sketch" data-story-work><span><strong>观察</strong><small data-work-title>从一张草图开始</small></span><span aria-hidden="true">↓</span></a></li>
-                <li><a href="#armor-work-cast" data-story-work><span><strong>尝试</strong><small data-work-title>试角色的轮廓和颜色</small></span><span aria-hidden="true">↓</span></a></li>
-                <li><a href="#lake-work-scene" data-story-work><span><strong>再向前</strong><small data-work-title>看完整场景</small></span><span aria-hidden="true">↓</span></a></li>
-              </ol>
-            </div>
-          </article>
-        </div>
-
-        <section class="story-bridge" id="portfolio-bridge" aria-labelledby="portfolio-bridge-title">
-          <div class="bridge-rail" aria-hidden="true"></div>
-          <header class="bridge-heading">
-            <p>FROM SKETCH TO SCENE / 从草图到画面</p>
-            <h2 id="portfolio-bridge-title">把想法做成一个小世界</h2>
-            <p>我爱拍小动物，也爱收藏手办。把这两个兴趣放进同一个场景，就有了一只戴头盔的火烈鸟。</p>
-          </header>
-          <div class="bridge-scenes">
-            <figure class="bridge-scene" id="lake-character-process">
-              <div class="story-visual">
-                <div class="story-image"><img src="assets/profile-illustrations/04-build-the-character.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="赵逸飞的黏土形象在工作台上给粉色火烈鸟模型戴头盔。"></div>
-              </div>
-              <figcaption><span>04 / CHARACTER</span><strong>先做角色</strong><p>一顶银色头盔，给火烈鸟一个意想不到的身份。</p></figcaption>
-            </figure>
-            <figure class="bridge-scene">
-              <div class="story-visual">
-                <div class="story-image"><img src="assets/profile-illustrations/05-build-the-lakeside-green.webp" width="1448" height="1086" loading="lazy" decoding="async" alt="赵逸飞的黏土形象拿着相机，在苔藓绿的微缩湖岸旁取景。"></div>
-              </div>
-              <figcaption><span>05 / SCENE</span><strong>再做场景</strong><p>把镜头降到湖面，让一张桌子变成故事发生的地方。</p></figcaption>
-            </figure>
-          </div>
-          <section class="bridge-preview" id="lake-selected" aria-labelledby="bridge-preview-title">
-            <div class="bridge-preview-heading">
-              <div><p>SELECTED WORK / 作品选段</p><h3 id="bridge-preview-title">湖畔奇遇</h3></div>
-              <a href="#works" class="bridge-works-link">查看完整作品集 <span aria-hidden="true">↗</span></a>
-            </div>
-            <p class="bridge-preview-note">从一张草图到湖面上的相遇。看同一个想法，怎么变成角色，再变成完整的画面。</p>
-            <div class="bridge-works">
-              <button class="bridge-work" id="lake-work-sketch" type="button" data-lightbox data-title="湖畔场景草图" data-kind="构图 · 草图" data-description="纸面上的骑士、戴头盔的火烈鸟与鼠尾草绿水面。">
-                <span class="bridge-work-image"><img src="assets/works/eagle-green/lake-sketch.webp" width="1448" height="1086" alt="暖纸上的湖畔构图，画着骑士和戴头盔的火烈鸟" loading="lazy" decoding="async"></span>
-                <span class="bridge-work-label"><small>01 / 构图</small><strong>湖畔场景草图</strong></span>
-              </button>
-              <button class="bridge-work" id="lake-work-flamingo" type="button" data-lightbox data-title="头盔与火烈鸟" data-kind="角色 · 特写" data-description="一顶银色小头盔，给湖边的火烈鸟换了个身份。">
-                <span class="bridge-work-image"><img src="assets/works/eagle-green/lake-flamingo.webp" width="1448" height="1086" alt="戴银色头盔的黏土火烈鸟在绿水里" loading="lazy" decoding="async"></span>
-                <span class="bridge-work-label"><small>02 / 角色</small><strong>头盔与火烈鸟</strong></span>
-              </button>
-              <button class="bridge-work" id="lake-work-scene" type="button" data-lightbox data-title="湖畔相遇" data-kind="场景 · 完整画面" data-description="苔藓绿的微缩湖边，骑士与火烈鸟隔着水面相遇。">
-                <span class="bridge-work-image"><img src="assets/works/eagle-green/lake-scene.webp" width="1448" height="1086" alt="微缩湖岸边的黏土骑士与戴头盔的火烈鸟" loading="lazy" decoding="async"></span>
-                <span class="bridge-work-label"><small>03 / 场景</small><strong>湖畔相遇</strong></span>
-              </button>
-            </div>
-          </section>
-        </section>
+<dialog class="studio-reel" id="studio-reel" aria-labelledby="studio-reel-heading">
+  <div class="studio-reel-layout">
+    <div class="studio-reel-film">
+      <video id="studio-reel-video" playsinline preload="none" poster="assets/portfolio/editorial/showreel-poster.webp" data-src="assets/videos/studio-showreel.mp4"></video>
+      <div class="studio-controls">
+  <button type="button" data-screen-play aria-label="播放">▶</button>
+  <label class="studio-scrub"><span class="studio-sr">播放进度</span><input data-screen-seek type="range" min="0" max="100" step=".1" value="0"></label>
+  <span data-screen-clock class="studio-clock">00:00</span>
+  <button type="button" data-screen-mute aria-label="静音">静音</button>
+</div>
+    </div>
+    <div class="studio-reel-copy">
+      <span class="studio-mini">SHOWREEL / 00:15</span>
+      <h2 id="studio-reel-heading">编导高光速览</h2>
+      <p>三个片段，点击切到对应镜头。</p>
+      <div class="studio-reel-chapters" role="group" aria-label="高光片段">
+        <button type="button" data-reel-time="0" aria-pressed="true"><time>00:00</time><span><strong>《千万不能给孩子买手机！》</strong><small>坐姿口播，先抛出手机使用争议</small></span><b aria-hidden="true">↗</b></button>
+        <button type="button" data-reel-time="5" aria-pressed="false"><time>00:05</time><span><strong>《三部神级动画轻松搞定英语启蒙》</strong><small>从真人口播切到节目画面，给出资源示例</small></span><b aria-hidden="true">↗</b></button>
+        <button type="button" data-reel-time="10" aria-pressed="false"><time>00:10</time><span><strong>《做好这五件事，孩子学习更轻松》</strong><small>用手写笔记特写呈现学习方法</small></span><b aria-hidden="true">↗</b></button>
       </div>
-    </section>
-
-    <section class="works-section" id="works" aria-labelledby="works-title">
-      <div class="shell section">
-        <header class="works-intro">
-          <div>
-            <div class="section-kicker">04 / SELECTED WORKS</div>
-            <h2 class="section-title" id="works-title">把好奇心放进画面</h2>
-          </div>
-          <div class="works-author">
-            <p class="works-author-line">赵逸飞 <span>·</span> IP操盘手 <span>·</span> 北京</p>
-            <p>我是赵逸飞，在北京做个人 IP 和内容创作。我喜欢拍小动物、收藏手办，也喜欢旅行和吃火锅。这组作品从日常的小发现出发，用黏土角色、微缩布景和镜头把想法串成故事。</p>
-          </div>
-        </header>
-        <nav class="works-index" aria-label="作品集系列目录">
-          <a href="#lake-series-title"><span>01</span><span><strong>湖畔奇遇</strong><small>分镜与角色叙事</small></span><span aria-hidden="true">↓</span></a>
-          <a href="#daily-series-title"><span>02</span><span><strong>盔甲骑士的日常</strong><small>日常物件与微缩布景</small></span><span aria-hidden="true">↓</span></a>
-          <a href="#armor-series-title"><span>03</span><span><strong>盔甲宇宙</strong><small>手办造型与材质</small></span><span aria-hidden="true">↓</span></a>
-        </nav>
-        <p class="works-source">作品手记里的细节图参考了 Eagle 收藏的分镜和插画，以本页的绿色黏土风重新演绎。</p>
-        <section class="visual-series visual-series--lake" aria-labelledby="lake-series-title">
-          <div class="series-head">
-            <div><span class="series-index">SERIES 01 / LAKESIDE</span><h3 class="series-title" id="lake-series-title">湖畔奇遇</h3></div>
-            <p class="series-description">我爱拍小动物，也喜欢给熟悉的东西加一点意外。给火烈鸟戴上一顶头盔，湖边的相遇就有了故事。</p>
-          </div>
-          <div class="works-grid">
-            <button class="project" type="button" data-tilt data-lightbox data-title="湖畔相遇" data-kind="场景 · 完整画面" data-description="苔藓绿的微缩湖边，骑士与火烈鸟隔着水面相遇。">
-              <img src="assets/works/eagle-green/lake-scene.webp" alt="微缩湖岸边的黏土骑士与戴头盔的火烈鸟" loading="lazy" decoding="async">
-              <span class="project-person" aria-hidden="true"><img src="assets/works/eagle-green/lake-scene.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="project-depth-frame" aria-hidden="true"></span>
-              <span class="project-caption"><strong>湖畔相遇</strong><small>场景 · 完整画面</small></span>
-            </button>
-            <button class="project" type="button" data-tilt data-lightbox data-title="湖畔场景草图" data-kind="构图 · 草图" data-description="纸面上的骑士、戴头盔的火烈鸟与鼠尾草绿水面。">
-              <img src="assets/works/eagle-green/lake-sketch.webp" alt="暖纸上的湖畔构图，画着骑士和戴头盔的火烈鸟" loading="lazy" decoding="async">
-              <span class="project-person" aria-hidden="true"><img src="assets/works/eagle-green/lake-sketch.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="project-depth-frame" aria-hidden="true"></span>
-              <span class="project-caption"><strong>湖畔场景草图</strong><small>构图 · 草图</small></span>
-            </button>
-            <button class="project" type="button" data-tilt data-lightbox data-title="头盔与火烈鸟" data-kind="角色 · 特写" data-description="一顶银色小头盔，给湖边的火烈鸟换了个身份。">
-              <img src="assets/works/eagle-green/lake-flamingo.webp" alt="戴银色头盔的黏土火烈鸟在绿水里" loading="lazy" decoding="async">
-              <span class="project-person" aria-hidden="true"><img src="assets/works/eagle-green/lake-flamingo.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="project-depth-frame" aria-hidden="true"></span>
-              <span class="project-caption"><strong>头盔与火烈鸟</strong><small>角色 · 特写</small></span>
-            </button>
-          </div>
-          <aside class="work-study" aria-labelledby="lake-study-title">
-            <button class="work-study-image" type="button" data-lightbox aria-haspopup="dialog" data-title="骑士表情小样" data-kind="创作手记 · 表情" data-description="保留同一角色的发型、眼镜和衣领，用头部角度与细微表情区分三张小样。">
-              <img src="assets/works/eagle-green/lake-expression-study.webp" alt="同一位黏土骑士的三个表情小样" width="1448" height="1086" loading="lazy" decoding="async">
-              <span>放大细节 ↗</span>
-            </button>
-            <div class="work-study-copy">
-              <p>01 / 创作手记</p>
-              <h4 id="lake-study-title">骑士表情小样</h4>
-              <dl class="work-study-facts">
-                <div><dt>观察重点</dt><dd>对比头部角度和嘴角变化，看骑士的好奇心怎么表现出来。</dd></div>
-                <div><dt>画面取舍</dt><dd>发型、眼镜和衣领用同一套设定，让观众一眼认出是同一个角色。</dd></div>
-              </dl>
-            </div>
-          </aside>
-        </section>
-        <section class="visual-series visual-series--daily" aria-labelledby="daily-series-title">
-          <div class="series-head">
-            <div><span class="series-index">SERIES 02 / DAILY SCENES</span><h3 class="series-title" id="daily-series-title">盔甲骑士的日常</h3></div>
-            <p class="series-description">在北京，我喜欢吃火锅，也喜欢到处走走。路上留意的小动物和不起眼的日常物件，都是可以带回工作台的灵感。</p>
-          </div>
-          <div class="works-grid">
-            <button class="project" id="daily-work-reading" type="button" data-tilt data-lightbox data-title="盔甲骑士的午后" data-kind="微缩场景 · 阅读" data-description="一把绿椅子、一本小书和一扇透光的窗，让盔甲骑士有了自己的午后。">
-              <img src="assets/works/eagle-green/studio-reading.webp" alt="盔甲黏土手办坐在苔绿色椅子里读书" loading="lazy" decoding="async">
-              <span class="project-person" aria-hidden="true"><img src="assets/works/eagle-green/studio-reading.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="project-depth-frame" aria-hidden="true"></span>
-              <span class="project-caption"><strong>盔甲骑士的午后</strong><small>微缩场景 · 阅读</small></span>
-            </button>
-            <button class="project" id="daily-work-monkey" type="button" data-tilt data-lightbox data-title="端咖啡的猴子" data-kind="小动物 · 角色" data-description="手捏的猴子举着木托盘，两只陶杯是画面里的暖色。">
-              <img src="assets/works/eagle-green/animal-cafe.webp" alt="手捏的灰色猴子举着摆有两只小陶杯的托盘" loading="lazy" decoding="async">
-              <span class="project-person" aria-hidden="true"><img src="assets/works/eagle-green/animal-cafe.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="project-depth-frame" aria-hidden="true"></span>
-              <span class="project-caption"><strong>端咖啡的猴子</strong><small>小动物 · 角色</small></span>
-            </button>
-            <button class="project" id="daily-work-collection" type="button" data-tilt data-lightbox data-title="手办收藏角" data-kind="手办 · 日常物件" data-description="橄榄绿的骑士手办、小宝箱和一双微缩运动鞋摆在一起。">
-              <img src="assets/works/eagle-green/shelf-collection.webp" alt="绿色架子上的骑士手办、小宝箱与红棕色微缩运动鞋" loading="lazy" decoding="async">
-              <span class="project-person" aria-hidden="true"><img src="assets/works/eagle-green/shelf-collection.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="project-depth-frame" aria-hidden="true"></span>
-              <span class="project-caption"><strong>手办收藏角</strong><small>手办 · 日常物件</small></span>
-            </button>
-          </div>
-          <aside class="work-study" aria-labelledby="daily-study-title">
-            <button class="work-study-image" type="button" data-lightbox aria-haspopup="dialog" data-title="窗边的书和陶杯" data-kind="创作手记 · 布景" data-description="从骑士读书的场景抽出一页纸、一只陶杯和窗边的光，看看小道具怎么交代时间和氛围。">
-              <img src="assets/works/eagle-green/daily-prop-study.webp" alt="窗光下木桌上的小书和暖陶色杯子，背景是苔绿色椅子" width="1448" height="1086" loading="lazy" decoding="async">
-              <span>放大细节 ↗</span>
-            </button>
-            <div class="work-study-copy">
-              <p>02 / 创作手记</p>
-              <h4 id="daily-study-title">窗边的书和陶杯</h4>
-              <dl class="work-study-facts">
-                <div><dt>观察重点</dt><dd>把纸页、陶杯和布面放在同一束光里，看它们各自的纹理。</dd></div>
-                <div><dt>画面取舍</dt><dd>保留苔绿色椅子做背景，用一只暖陶色杯子把视线带回桌边。</dd></div>
-              </dl>
-            </div>
-          </aside>
-        </section>
-        <section class="visual-series visual-series--armor" aria-labelledby="armor-series-title">
-          <div class="series-head">
-            <div><span class="series-index">SERIES 03 / ARMOR UNIVERSE</span><h3 class="series-title" id="armor-series-title">盔甲宇宙</h3></div>
-            <p class="series-description">我喜欢收藏手办，会留意一个角色的轮廓、材质和小道具。像盔甲里的这朵白花，细节不大，却能让人记住它。</p>
-          </div>
-          <div class="works-grid">
-            <button class="project" id="armor-work-cast" type="button" data-tilt data-lightbox data-title="盔甲群像" data-kind="手办 · 群像" data-description="几位不同轮廓的骑士放在一起，靠盔甲形状和深浅绿区分角色。">
-              <img src="assets/works/eagle-green/armor-cast.webp" alt="几位穿深浅绿色盔甲的黏土骑士合影" loading="lazy" decoding="async">
-              <span class="project-person" aria-hidden="true"><img src="assets/works/eagle-green/armor-cast.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="project-depth-frame" aria-hidden="true"></span>
-              <span class="project-caption"><strong>盔甲群像</strong><small>手办 · 群像</small></span>
-            </button>
-            <button class="project" type="button" data-tilt data-lightbox data-title="兜帽角色近景" data-kind="角色 · 材质" data-description="深苔色兜帽、细链和一处暖色点缀，放大后能看到手塑的纹理。">
-              <img src="assets/works/eagle-green/hooded-figure.webp" alt="戴深苔色兜帽和金属链饰的黏土角色近景" loading="lazy" decoding="async">
-              <span class="project-person" aria-hidden="true"><img src="assets/works/eagle-green/hooded-figure.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="project-depth-frame" aria-hidden="true"></span>
-              <span class="project-caption"><strong>兜帽角色近景</strong><small>角色 · 材质</small></span>
-            </button>
-            <button class="project" type="button" data-tilt data-lightbox data-title="拿白花的骑士" data-kind="道具 · 角色细节" data-description="一朵小白花，让苔绿色盔甲有了柔和的一面。">
-              <img src="assets/works/eagle-green/flower-knight.webp" alt="身穿苔绿色盔甲的黏土骑士举着一朵白花" loading="lazy" decoding="async">
-              <span class="project-person" aria-hidden="true"><img src="assets/works/eagle-green/flower-knight.webp" alt="" loading="lazy" decoding="async"></span>
-              <span class="project-depth-frame" aria-hidden="true"></span>
-              <span class="project-caption"><strong>拿白花的骑士</strong><small>道具 · 角色细节</small></span>
-            </button>
-          </div>
-          <aside class="work-study" aria-labelledby="armor-study-title">
-            <button class="work-study-image" type="button" data-lightbox aria-haspopup="dialog" data-title="盔甲材质近景" data-kind="创作手记 · 材质" data-description="把镜头靠近手套与叠甲，看看橄榄绿黏土、磨过的银边和布料接缝之间的区别。">
-              <img src="assets/works/eagle-green/armor-material-study.webp" alt="橄榄绿骑士手套和盔甲叠片的近景，可见银色边缘与布纹" width="1448" height="1086" loading="lazy" decoding="async">
-              <span>放大细节 ↗</span>
-            </button>
-            <div class="work-study-copy">
-              <p>03 / 创作手记</p>
-              <h4 id="armor-study-title">盔甲材质近景</h4>
-              <dl class="work-study-facts">
-                <div><dt>观察重点</dt><dd>放大手套、叠甲和布料的交界，分辨硬边和软面。</dd></div>
-                <div><dt>画面取舍</dt><dd>让橄榄绿盔甲保持哑光，只在叠片边缘留一点银色反光。</dd></div>
-              </dl>
-            </div>
-          </aside>
-        </section>
-        <div class="works-signoff">
-          <div><p>KEEP GROWING / 我的方向</p><strong>无限进步</strong></div>
-          <p>把每次探索，都变成下一步的起点。</p>
-        </div>
-      </div>
-    </section>
-
+      <button id="studio-reel-close" type="button" aria-label="关闭高光速览">×</button>
+    </div>
+  </div>
+</dialog>
     <dialog class="lightbox" id="lightbox" aria-label="作品大图预览">
       <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭大图">×</button>
       <div class="lightbox-inner">
         <img id="lightbox-image" alt="">
-        <div class="lightbox-meta"><span id="lightbox-kind"></span><h3 id="lightbox-title"></h3><p id="lightbox-description"></p></div>
+        <div class="lightbox-meta"><span id="lightbox-kind"></span><h3 id="lightbox-title"></h3><p id="lightbox-description"></p><a id="pf-lightbox-original" target="_blank" rel="noopener" hidden>打开原尺寸 ↗</a><a id="pf-lightbox-source" target="_blank" rel="noopener" hidden>打开飞书原表 ↗</a></div>
       </div>
     </dialog>
-
-    <aside class="guide" id="guide" aria-label="赵逸飞的页面向导">
-      <div class="guide-avatar" aria-hidden="true"></div>
-      <div class="guide-card"><div class="guide-kicker">逸飞的页面向导</div><p class="guide-say" id="guide-say" aria-live="polite">嗨，我是赵逸飞。往下走，看看我的个人名片。</p><button class="guide-next" id="guide-next" type="button">带我逛逛 <span aria-hidden="true">↘</span></button></div>
-    </aside>
 
     <section class="contact-section spotlight" id="contact">
       <div class="shell contact-inner">
@@ -714,16 +608,22 @@
           <div class="section-kicker">05 / SAY HELLO</div>
           <h2 class="contact-title">聊聊下一件作品</h2>
           <p class="contact-copy">如果你也在做个人 IP 或内容创作，欢迎来聊聊你的想法。</p>
+          <p class="pf-career-intent">求职意向：IP 编导 / 短视频内容操盘 · 坐标北京</p>
         </div>
         <div class="contact-actions">
-          <button class="pill contact-button magnetic" id="copy-wechat" type="button" data-copy="Z-IMXI">复制微信号 <span class="arrow" aria-hidden="true">↗</span></button>
-          <span class="copy-feedback" id="copy-feedback" aria-live="polite">WeChat：Z-IMXI</span>
-          <a class="contact-phone" href="tel:15613188302">156 1318 8302 ↗</a>
+          <div class="pf-career-row">
+  <a class="pf-career-download" data-resume-download target="_blank" rel="noopener" download="赵逸飞-IP编导-简历.pdf">下载简历 PDF <span aria-hidden="true">↓</span></a>
+  <button type="button" data-contact-copy="wechat">一键复制微信号</button>
+  <button type="button" data-contact-copy="email">复制邮箱</button>
+</div>
+          <span class="copy-feedback" id="pf-contact-wechat"></span>
+          <a class="contact-phone" id="pf-contact-phone"></a>
         </div>
       </div>
     </section>
   </main>
   <footer class="shell"><span>© 2026 <strong>赵逸飞</strong> · 个人简历</span><a class="back-top" href="#top">回到顶部 <span aria-hidden="true">↑</span></a></footer>
+  <div class="pf-toast" id="pf-toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <script>
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer = window.matchMedia('(pointer: fine)').matches;
@@ -757,7 +657,7 @@
         const box = el.getBoundingClientRect();
         return [box.left + box.width * xRatio - rect.left, box.top + box.height * yRatio - rect.top];
       };
-      const pts = [point('#avatar-story', .52, .4), point('#profile .about-note', .52, .65), point('#works .visual-series', .82, .48), point('#works .visual-series--armor', .18, .5), point('#contact .contact-inner', .22, .45)];
+      const pts = [point('#avatar-story', .52, .4), point('#achievements', .18, .55), point('#highlights', .82, .52), point('#pipeline', .18, .48), point('#ai-tools', .82, .5), point('#contact .contact-inner', .22, .45)];
       let d = `M ${pts[0][0]} ${pts[0][1]}`;
       for (let i = 0; i < pts.length - 1; i++) {
         const [x0,y0] = pts[i], [x1,y1] = pts[i+1], bend = Math.min(width * .22, Math.abs(x1-x0) * .55 + 45);
@@ -773,49 +673,6 @@
     drawStoryPath();
     window.addEventListener('resize', drawStoryPath, { passive: true });
     if (document.fonts?.ready) document.fonts.ready.then(drawStoryPath);
-
-    const guide = document.querySelector('#guide');
-    const guideSay = document.querySelector('#guide-say');
-    const guideNext = document.querySelector('#guide-next');
-    const guideAvatar = document.querySelector('.guide-avatar');
-    let walkPause;
-    const animateWalk = () => {
-      if (reduceMotion) return;
-      guide.classList.add('is-walking');
-      clearTimeout(walkPause);
-      walkPause = setTimeout(() => guide.classList.remove('is-walking'), 260);
-    };
-    window.addEventListener('scroll', animateWalk, { passive: true });
-    guideAvatar.addEventListener('pointermove', (event) => {
-      const rect = guideAvatar.getBoundingClientRect();
-      guideAvatar.style.setProperty('--gaze-x', `${((event.clientX - rect.left) / rect.width - .5) * 18}deg`);
-      guideAvatar.style.setProperty('--gaze-y', `${((event.clientY - rect.top) / rect.height - .5) * -18}deg`);
-    });
-    guideAvatar.addEventListener('pointerleave', () => { guideAvatar.style.setProperty('--gaze-x', '0deg'); guideAvatar.style.setProperty('--gaze-y', '0deg'); });
-    const guideStops = [
-      { id: 'portrait-stage', say: '嗨，我是赵逸飞。往下走，看看我的个人名片。', action: '认识我', next: '#profile' },
-      { id: 'profile', say: '我的关键词是 IP 操盘、无限进步和北京。', action: '看看创作故事', next: '#profile-stories' },
-      { id: 'works', say: '这三组是我的黏土视觉练习。点开作品，可以看构图和材质细节。', action: '联系我', next: '#contact' },
-      { id: 'contact', say: '想认识我或聊聊合作？微信和电话都在这里。', action: '回到顶部', next: '#top' }
-    ];
-    const cameraStops = [[0,0],[-34,-18],[-74,-8],[-28,-34]];
-    let guideIndex = 0;
-    guideNext.addEventListener('click', () => document.querySelector(guideStops[guideIndex].next)?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }));
-    if ('IntersectionObserver' in window) {
-      const guideObserver = new IntersectionObserver((entries) => {
-        const visible = entries.filter((entry) => entry.isIntersecting).sort((a,b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!visible) return;
-        const nextIndex = guideStops.findIndex((stop) => stop.id === visible.target.id);
-        if (nextIndex < 0 || nextIndex === guideIndex) return;
-        guideIndex = nextIndex;
-        guide.style.setProperty('--camera-x', `${cameraStops[nextIndex][0]}px`);
-        guide.style.setProperty('--camera-y', `${cameraStops[nextIndex][1]}px`);
-        guideSay.textContent = guideStops[nextIndex].say;
-        guideNext.innerHTML = `${guideStops[nextIndex].action} <span aria-hidden="true">↘</span>`;
-        animateWalk();
-      }, { threshold: [.35, .6] });
-      guideStops.forEach((stop) => { const section = document.getElementById(stop.id); if (section) guideObserver.observe(section); });
-    }
 
     if (!reduceMotion && 'IntersectionObserver' in window) {
       const observer = new IntersectionObserver((entries) => {
@@ -885,11 +742,18 @@
 
     const lightbox = document.querySelector('#lightbox');
     const lightboxImage = document.querySelector('#lightbox-image');
+    const lightboxOriginal = document.querySelector('#pf-lightbox-original');
+    const lightboxSource = document.querySelector('#pf-lightbox-source');
     document.querySelectorAll('[data-lightbox]').forEach((card) => {
       card.addEventListener('click', () => {
-        const image = card.querySelector('img');
-        lightboxImage.src = image.src;
+        const image = card.closest('.pf-stack')?.querySelector('.pf-stack-card[data-depth="0"] img') || card.querySelector('img');
+        lightboxImage.src = image.dataset.zoomSrc || image.currentSrc || image.src;
         lightboxImage.alt = image.alt;
+        lightboxOriginal.href = lightboxImage.src;
+        lightboxOriginal.hidden = !image.dataset.zoomSrc;
+        lightboxSource.hidden = !card.dataset.source;
+        if (card.dataset.source) lightboxSource.href = card.dataset.source;
+        else lightboxSource.removeAttribute('href');
         document.querySelector('#lightbox-kind').textContent = card.dataset.kind;
         document.querySelector('#lightbox-title').textContent = card.dataset.title;
         document.querySelector('#lightbox-description').textContent = card.dataset.description;
@@ -901,18 +765,6 @@
       if (event.target === lightbox) lightbox.close();
     });
 
-    const copyButton = document.querySelector('#copy-wechat');
-    const copyFeedback = document.querySelector('#copy-feedback');
-    copyButton.addEventListener('click', async () => {
-      const handle = copyButton.dataset.copy;
-      try {
-        await navigator.clipboard.writeText(handle);
-        copyFeedback.textContent = '微信号已复制：' + handle;
-      } catch {
-        copyFeedback.textContent = '我的微信号：' + handle;
-      }
-      window.setTimeout(() => { copyFeedback.textContent = 'WeChat：' + handle; }, 2400);
-    });
   </script>
 </body>
 </html>
