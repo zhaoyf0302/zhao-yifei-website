@@ -17,16 +17,6 @@
     if (reducedMotion.matches) document.documentElement.classList.remove('studio-motion');
   });
 
-  document.querySelector('.studio-flow-board').addEventListener('click', event => {
-    const button = event.target.closest('[data-flow-node]');
-    if (!button) return;
-    const card = button.closest('[data-flow-view]');
-    for (const node of card.querySelectorAll('[data-flow-node]')) {
-      node.setAttribute('aria-pressed', String(node === button));
-    }
-    card.querySelector('.studio-node-detail').textContent = button.dataset.flowNote;
-  });
-
   const watermarks = [...document.querySelectorAll('.studio-watermark')];
   let parallaxFrame = 0;
   function scheduleParallax() {
@@ -210,7 +200,7 @@
     reelVideo.play().catch(() => reelDialog.querySelector('[data-screen-play]').focus());
   }));
   reelOpen.addEventListener('click', () => {
-    reelDialog.showModal();
+    portfolioMotion.open(reelDialog, reelOpen);
     selectReelChapter(0);
     if (!reelVideo.hasAttribute('src')) reelVideo.src = reelVideo.dataset.src;
     else if (reelVideo.readyState) reelVideo.currentTime = 0;
@@ -218,16 +208,15 @@
     reelVideo.play().catch(() => reelDialog.querySelector('[data-screen-play]').focus());
     reelClose.focus({preventScroll:true});
   });
-  reelClose.addEventListener('click', () => reelDialog.close());
-  reelDialog.addEventListener('click', event => { if (event.target === reelDialog) reelDialog.close(); });
   reelDialog.addEventListener('close', () => {
+    if (reelDialog.open) return;
     pendingReelTime = null;
     reelVideo.pause();
     reelOpen.focus({preventScroll:true});
   });
 
   const ratio = document.querySelector('#studio-review-ratio');
-  const metricTitles = {likes:'点赞',favorites:'收藏',shares:'转发'};
+  const metricTitles = {likes:'点赞',favorites:'收藏',shares:'分享'};
   const numeric = value => {
     const raw = String(value);
     return Number(raw.replace(/[^\d.]/g,'')) * (raw.includes('万') ? 10000 : 1);
@@ -239,11 +228,11 @@
     if (!total) return;
     const track = document.createElement('div');
     track.className = 'studio-ratio-track';
-    track.setAttribute('aria-label','三项互动占比');
+    track.setAttribute('aria-label','点赞、收藏和分享占比');
     const legend = document.createElement('div');
     legend.className = 'studio-ratio-legend';
     for (const {key, amount} of numbers) {
-      const percent = (100 * amount / total).toFixed(1) + '%';
+      const percent = (work.asset === 'axis' ? '约' : '') + (100 * amount / total).toFixed(1) + '%';
       const label = document.createElement('span');
       label.textContent = metricTitles[key] + ' ' + percent;
       legend.append(label);
@@ -257,7 +246,7 @@
       track.append(segment);
     }
     const context = document.createElement('p');
-    if (work.asset === 'axis') context.textContent = '转发量为点赞量的 ' + Math.round(numeric(work.metrics.shares) * 100 / numeric(work.metrics.likes)) + '%';
+    if (work.asset === 'axis') context.textContent = '分享量约为点赞量的 ' + Math.round(numeric(work.metrics.shares) * 100 / numeric(work.metrics.likes)) + '%';
     else if (numeric(work.metrics.favorites) >= numeric(work.metrics.likes) * .8) {
       const ratioPercent = Math.round(numeric(work.metrics.favorites) * 100 / numeric(work.metrics.likes));
       context.textContent = '收藏量为点赞量的 ' + ratioPercent + '%';

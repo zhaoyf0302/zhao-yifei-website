@@ -1,18 +1,28 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
+  <script>
+    if (location.hash === '#ai-tools') {
+      const root = document.documentElement;
+      root.style.scrollBehavior = 'auto';
+      document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('ai-tools').scrollIntoView({behavior:'instant'});
+        requestAnimationFrame(() => requestAnimationFrame(() => root.style.removeProperty('scroll-behavior')));
+      }, {once:true});
+    }
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F6F4EE">
-  <meta name="description" content="赵逸飞的 IP 编导作品集，包含教培短视频、北京中轴线、项目复盘与 AI 工作台。">
-  <title>赵逸飞 · IP 编导作品集</title>
+  <meta name="description" content="赵逸飞的教培 IP 编导作品集，包含教培短视频、北京中轴线、项目复盘与编导知识库。">
+  <title>赵逸飞 · 教培 IP 编导作品集</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Noto+Sans+SC:wght@400;500;600;700;800&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Noto+Sans+SC:wght@400;500;600;700;800&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" media="print" onload="this.media='all'" >
   <link rel="stylesheet" href="assets/avatar-hero.css">
   <script defer src="assets/avatar-renderer.js?v=despill-2"></script>
   <script defer src="assets/avatar/original-eyes/pose-mesh.js"></script>
-  <script defer src="assets/avatar-hero.js?v=despill-2"></script>
+  <script defer src="assets/avatar-hero.js?v=a94f7c90c0"></script>
   <script defer src="assets/avatar-gaze.js"></script>
   <style>
     :root {
@@ -34,10 +44,10 @@
     html { scroll-behavior: smooth; scroll-padding-top: 86px; }
     body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); overflow-x: clip; }
     .scroll-progress { position: fixed; z-index: 30; inset: 0 0 auto; height: 3px; background: transparent; }
-    .scroll-progress span { display: block; width: 0; height: 100%; background: var(--clay); }
-    .pointer-follower { position: fixed; z-index: 40; top: 0; left: 0; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid #70573899; border-radius: 50%; color: white; background: #97724429; backdrop-filter: blur(4px); pointer-events: none; opacity: 0; transform: translate3d(-100px,-100px,0) scale(.65); transition: width .25s, height .25s, opacity .2s, background .25s, border-color .25s; font-size: 8px; letter-spacing: .04em; font-weight: 800; }
+    .scroll-progress span { display: block; width: 100%; transform-origin: left; transform:scaleX(0); height: 100%; background: var(--clay); }
+    .pointer-follower { position: fixed; z-index: 40; top: 0; left: 0; width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid #70573899; border-radius: 50%; color: white; background: #97724429; backdrop-filter: blur(4px); pointer-events: none; opacity: 0; transform: translate3d(-100px,-100px,0) scale(.65); transition: opacity .2s; font-size: 8px; letter-spacing: .04em; font-weight: 800; }
     .pointer-follower.is-on { opacity: 1; }
-    .pointer-follower.is-active { width: 76px; height: 76px; border-color: var(--clay); background: #8C622CDD; }
+    .pointer-follower.is-active { border-color: var(--clay); background: #8C622CDD; }
     .pointer-follower.is-active::after { content: "VIEW"; }
     .cursor-ready, .cursor-ready a, .cursor-ready button { cursor: none; }
     body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 8; opacity: .14; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E"); }
@@ -48,18 +58,18 @@
     .topbar { position: sticky; top: 0; z-index: 10; background: #F6F4EEed; backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
     .topbar-inner { height: 76px; display: flex; align-items: center; justify-content: space-between; }
     .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 750; letter-spacing: .04em; }
-    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; color: white; background: var(--moss); border-radius: 50%; font: 18px var(--serif); box-shadow: 4px 4px 0 var(--clay); transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+    .brand-mark { display: grid; place-items: center; width: 36px; height: 36px; color: white; background: var(--moss); border-radius: 50%; font: 18px var(--serif); box-shadow: 4px 4px 0 var(--clay); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
     .brand:hover .brand-mark { transform: rotate(-14deg) scale(1.08); box-shadow: 7px 5px 0 var(--clay); }
     .nav { display: flex; align-items: center; gap: clamp(16px, 3vw, 38px); color: var(--muted); font-size: 13px; }
-    .nav a { text-decoration: none; position: relative; padding: 10px 0; transition: color .2s; }
-    .nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 5px; height: 2px; background: var(--clay); transition: right .28s cubic-bezier(.2,.8,.2,1); }
+    .nav a { text-decoration: none; position: relative; padding: 10px 0;  }
+    .nav a::after { content: ""; position: absolute; left: 0; right: 0; transform-origin: left; transform:scaleX(0); bottom: 5px; height: 2px; background: var(--clay); transition: transform .28s cubic-bezier(.2,.8,.2,1); }
     .nav a:hover, .nav a:focus-visible { color: var(--moss); }
-    .nav a:hover::after, .nav a:focus-visible::after { right: 0; }
-    .nav-cta { padding: 11px 17px !important; color: white !important; border-radius: 99px; background: var(--ink); transition: background .2s, transform .2s !important; }
+    .nav a:hover::after, .nav a:focus-visible::after { transform:scaleX(1); }
+    .nav-cta { padding: 11px 17px !important; color: white !important; border-radius: 99px; background: var(--ink); transition: transform .2s !important; }
     .nav-cta::after { display: none; }
     .nav-cta:hover { background: var(--moss); transform: translateY(-2px); }
 
-    .pill { display: inline-flex; align-items: center; justify-content: center; gap: 11px; padding: 14px 20px; border-radius: 99px; background: var(--moss); color: white; text-decoration: none; font-size: 13px; font-weight: 700; box-shadow: 0 8px 22px #3f57472b; transition: transform .24s, box-shadow .24s, background .24s; }
+    .pill { display: inline-flex; align-items: center; justify-content: center; gap: 11px; padding: 14px 20px; border-radius: 99px; background: var(--moss); color: white; text-decoration: none; font-size: 13px; font-weight: 700; box-shadow: 0 8px 22px #3f57472b; transition: transform .24s; }
     .pill:hover, .pill:focus-visible { background: var(--forest); transform: translateY(-4px); box-shadow: 0 14px 28px #3f57473d; }
     .pill .arrow { display: inline-block; transition: transform .24s; }
     .pill:hover .arrow { transform: translate(3px,-3px); }
@@ -100,7 +110,7 @@
     .profile-value { display: block; margin-top: 12px; font-size: 17px; font-weight: 700; }
     .profile-value small { color: var(--muted); font-size: 12px; font-weight: 500; }
     .interest-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .interest-tags span { padding: 6px 10px; border-radius: 99px; color: var(--forest); background: #e2e9d8; font-size: 11px; font-weight: 650; white-space: nowrap; transition: transform .2s, background .2s; }
+    .interest-tags span { padding: 6px 10px; border-radius: 99px; color: var(--forest); background: #e2e9d8; font-size: 11px; font-weight: 650; white-space: nowrap; transition: transform .2s; }
     .interest-tags span:hover { transform: translateY(-3px) rotate(-3deg); background: #d3e0c9; }
 
     .works-section { position: relative; z-index: 2; padding: 1px 0 clamp(20px, 3.5vw, 50px); background: var(--paper-deep); }
@@ -121,7 +131,7 @@
     .works-index strong { font-size: clamp(12px, 1.25vw, 16px); }
     .works-index small { margin-top: 1px; color: #52634e; font-size: 10px; }
     .works-source { margin: 0; color: #53624f; font-size: 12px; line-height: 1.65; }
-    .visual-series { position: relative; margin-top: 24px; padding: clamp(18px, 3vw, 32px); border: 1px solid rgba(17,28,45,.1); border-radius: 26px; box-shadow: 0 16px 38px rgba(17,28,45,.05); perspective: 1500px; transition: transform .5s, box-shadow .5s; }
+    .visual-series { position: relative; margin-top: 24px; padding: clamp(18px, 3vw, 32px); border: 1px solid rgba(17,28,45,.1); border-radius: 26px; box-shadow: 0 16px 38px rgba(17,28,45,.05); perspective: 1500px; transition: transform .5s; }
     .visual-series:hover { transform: translateY(-3px); box-shadow: 0 22px 50px rgba(17,28,45,.09); }
     .visual-series--lake { background: #dfe8d7; }
     .visual-series--daily { background: #e9e9d7; }
@@ -132,15 +142,15 @@
     .series-title:target { color: #76503b; }
     .series-description { max-width: 32em; margin: 0 0 2px; color: #475648; font-size: clamp(12px, 1.15vw, 15px); line-height: 1.75; }
     .works-grid { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(0,1fr); grid-template-rows: repeat(2,minmax(0,1fr)); aspect-ratio: 2.08; gap: 13px; align-items: stretch; perspective: 1500px; }
-    .project { --gx: 50%; --gy: 50%; position: relative; display: block; width: 100%; min-width: 0; aspect-ratio: 4 / 3; padding: 0; border: 0; overflow: hidden; isolation: isolate; color: white; text-align: left; background: #6f7e64; border-radius: 18px; cursor: pointer; transform-style: preserve-3d; will-change: transform; transition: transform .18s ease-out, box-shadow .38s, border-radius .38s; box-shadow: 0 10px 30px rgba(17,28,45,.08); }
+    .project { --gx: 50%; --gy: 50%; position: relative; display: block; width: 100%; min-width: 0; aspect-ratio: 4 / 3; padding: 0; border: 0; overflow: hidden; isolation: isolate; color: white; text-align: left; background: #6f7e64; border-radius: 18px; cursor: pointer; transform-style: preserve-3d; will-change: transform; transition: transform .18s ease-out; box-shadow: 0 10px 30px rgba(17,28,45,.08); }
     .project:hover, .project:focus-visible { box-shadow: 0 24px 52px rgba(17,28,45,.24); border-radius: 23px; }
     .project:focus-visible { outline: 3px solid var(--clay); outline-offset: 4px; }
     .works-grid .project { aspect-ratio: auto; }
     .works-grid .project:first-child { grid-row: span 2; }
-    .project > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translate3d(calc(var(--depth-x,0px) * -.45),calc(var(--depth-y,0px) * -.45),0) scale(1.055); transition: transform 1.2s cubic-bezier(.2,.8,.2,1), filter .6s; will-change: transform; }
-    .project-person { position: absolute; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; clip-path: ellipse(36% 47% at var(--person-x,50%) var(--person-y,46%)); transform: translate3d(calc(var(--depth-x,0px) * .7),calc(var(--depth-y,0px) * .7),54px); transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.8,.2,1), filter .7s; filter: drop-shadow(0 10px 12px rgba(7,20,45,.18)); }
+    .project > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: translate3d(calc(var(--depth-x,0px) * -.45),calc(var(--depth-y,0px) * -.45),0) scale(1.055); transition: transform 1.2s cubic-bezier(.2,.8,.2,1); will-change: transform; }
+    .project-person { position: absolute; z-index: 2; inset: 0; overflow: hidden; pointer-events: none; clip-path: ellipse(36% 47% at var(--person-x,50%) var(--person-y,46%)); transform: translate3d(calc(var(--depth-x,0px) * .7),calc(var(--depth-y,0px) * .7),54px); transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2,.8,.2,1); filter: drop-shadow(0 10px 12px rgba(7,20,45,.18)); }
     .project-person img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.055); }
-    .project-depth-frame { position: absolute; z-index: 2; inset: 12px; border: 1px solid rgba(255,255,255,.22); border-radius: 13px; pointer-events: none; transform: translateZ(34px) scale(.94); opacity: 0; transition: opacity .5s, inset .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); box-shadow: inset 0 0 0 1px rgba(12,22,41,.12), 0 0 0 1px rgba(255,255,255,.08); }
+    .project-depth-frame { position: absolute; z-index: 2; inset: 12px; border: 1px solid rgba(255,255,255,.22); border-radius: 13px; pointer-events: none; transform: translateZ(34px) scale(.94); opacity: 0; transition: opacity .5s, transform .8s cubic-bezier(.2,.8,.2,1); box-shadow: inset 0 0 0 1px rgba(12,22,41,.12), 0 0 0 1px rgba(255,255,255,.08); }
     .project:hover > img, .project:focus-visible > img { filter: saturate(1.04) contrast(1.02); }
     .project:hover .project-person, .project:focus-visible .project-person { animation: person-float 4s cubic-bezier(.35,.05,.2,1) infinite; filter: drop-shadow(0 16px 18px rgba(7,20,45,.32)); }
     .project:hover .project-depth-frame, .project:focus-visible .project-depth-frame { inset: 25px; transform: translateZ(42px) scale(.98); opacity: 1; }
@@ -167,16 +177,12 @@
     .works-signoff div p { margin-bottom: 7px; color: #556c53; font-size: 10px; font-weight: 750; letter-spacing: .14em; }
     .works-signoff strong { display: block; font: 500 clamp(28px, 4vw, 56px)/1.05 var(--serif); }
     .lightbox { width: min(92vw, 1080px); max-width: none; max-height: 90vh; padding: 18px; overflow: visible; border: 1px solid rgba(255,255,255,.2); border-radius: 24px; color: white; background: var(--studio-dark); box-shadow: 0 30px 100px rgba(0,0,0,.4); }
-    .lightbox::backdrop { background: #141311D9; backdrop-filter: blur(12px); }
-    .lightbox[open] { animation: lightbox-in .45s cubic-bezier(.2,.8,.2,1) both; }
     .lightbox-inner { display: grid; grid-template-columns: 1fr 220px; gap: 20px; align-items: end; }
     .lightbox img { display: block; width: 100%; max-height: calc(90vh - 40px); object-fit: contain; border-radius: 14px; background: rgba(255,255,255,.05); }
     .lightbox-meta { padding: 10px 8px 24px 0; }
     .lightbox-meta span { color: var(--sage); font-size: 10px; letter-spacing: .14em; }
     .lightbox-meta h3 { margin: 13px 0 8px; font: 500 28px/1.25 var(--serif); }
     .lightbox-meta p { margin: 0; color: rgba(255,255,255,.66); font-size: 12px; line-height: 1.7; }
-    .lightbox-close { position: absolute; top: -16px; right: -16px; width: 42px; height: 42px; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; color: white; background: var(--clay); cursor: pointer; font-size: 22px; transition: transform .25s; }
-    .lightbox-close:hover { transform: rotate(90deg) scale(1.08); }
 
     .contact-section { --moss: var(--pf-accent-dark); --forest: #EAE4D7; --sage: #DED4C3; position: relative; z-index: 2; overflow: hidden; padding: clamp(38px, 6vw, 83px) 0; color: #fff8e9; background: var(--studio-dark); }
     .contact-section::before { content: ""; position: absolute; width: 480px; height: 480px; top: -280px; right: -80px; border: 1px solid rgba(255,255,255,.24); border-radius: 50%; box-shadow: 0 0 0 50px rgba(255,255,255,.035), 0 0 0 110px rgba(255,255,255,.03); }
@@ -187,16 +193,14 @@
     .contact-copy { margin: 0; color: rgba(255,255,255,.76); font-size: 13px; line-height: 1.8; }
     .contact-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(14px, 2vw, 24px); border: 1px solid var(--studio-dark-line); border-radius: 13px; background: var(--studio-card); }
     .contact-button { border: 0; color: #2b4031; cursor: pointer; }
-    .contact-phone { color: white; font-size: 13px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.55); padding-bottom: 5px; transition: color .2s, border-color .2s; }
+    .contact-phone { color: white; font-size: 13px; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.55); padding-bottom: 5px;  }
     .contact-phone:hover { color: var(--sage); border-color: var(--sage); }
     .copy-feedback { min-height: 14px; color: var(--sage); font-size: 10px; }
     footer { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 10px; letter-spacing: .05em; }
     footer strong { color: var(--ink); }
-    .back-top { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; transition: color .2s, transform .2s; }
+    .back-top { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; transition: transform .2s; }
     .back-top:hover { color: var(--moss); transform: translateY(-3px); }
 
-    .reveal { opacity: 0; filter: blur(5px); transform: translateY(36px) scale(.985); transition: opacity 1s ease, filter 1s ease, transform 1.05s cubic-bezier(.2,.8,.2,1); }
-    .reveal.is-visible { opacity: 1; filter: blur(0); transform: translateY(0) scale(1); }
     .delay-1 { transition-delay: .1s; } .delay-2 { transition-delay: .2s; } .delay-3 { transition-delay: .3s; }
     .spotlight { background-image: none; }
     @keyframes pulse { 50% { box-shadow: 0 0 0 9px rgba(255,105,59,0); } }
@@ -206,7 +210,6 @@
     @keyframes mascot-idle { 0%,12% { background-position: 0% 0%; } 23%,35% { background-position: 100% 0%; } 48%,58% { background-position: 0% 100%; } 70%,100% { background-position: 100% 100%; } }
     @keyframes mascot-walk { 0%,12% { background-position: 0% 0%; } 28%,44% { background-position: 100% 0%; } 58%,72% { background-position: 0% 100%; } 84%,100% { background-position: 100% 100%; } }
     @keyframes camera-drift { 0%,100% { translate: 0 0; } 28% { translate: -2px -3px; } 58% { translate: 2px 1px; } 78% { translate: 0 -1px; } }
-    @keyframes lightbox-in { from { opacity: 0; transform: scale(.94) translateY(18px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     @keyframes person-float { 0%,100% { translate: 0 0; scale: 1; } 28% { translate: 0 -3px; scale: 1.012; } 62% { translate: 0 2px; scale: 1.018; } }
 
     @media (max-width: 900px) {
@@ -258,11 +261,14 @@
       .work-study-image:is(:hover,:focus-visible) img { transform: none; }
     }
   </style>
-  <link rel="stylesheet" href="assets/portfolio/portfolio.css">
-  <link rel="stylesheet" href="assets/portfolio/studio-visuals.css">
-  <script defer src="assets/portfolio/cases.js"></script>
-  <script defer src="assets/portfolio/portfolio.js"></script>
-  <script defer src="assets/portfolio/studio-visuals.js"></script>
+  <link rel="stylesheet" href="assets/portfolio/portfolio.css?v=5842c05b60">
+  <link rel="stylesheet" href="assets/portfolio/studio-visuals.css?v=6cb6366b37">
+  <script defer src="assets/portfolio/cases.js?v=d9c4292dee"></script>
+  <script defer src="assets/portfolio/motion.js?v=38ee31ae92"></script>
+  <script defer src="assets/portfolio/portfolio.js?v=d18e0d5aba"></script>
+  <script defer src="assets/portfolio/studio-visuals.js?v=f884edfb41"></script>
+  <link rel="stylesheet" href="assets/portfolio/library.css?v=2f47d08bcc">
+  <link rel="stylesheet" href="assets/portfolio/motion.css?v=6b0ae7383d">
 </head>
 <body>
   <div class="scroll-progress" aria-hidden="true"><span id="progress-bar"></span></div>
@@ -272,7 +278,7 @@
   <div class="shell topbar-inner">
     <a class="brand" href="#top" aria-label="回到赵逸飞个人网站顶部"><span class="brand-mark">逸</span><span>赵逸飞</span></a>
     <nav class="nav" aria-label="主导航">
-      <a data-magnetic href="#achievements">战绩</a><a data-magnetic href="#highlights">爆款</a><a data-magnetic href="#pipeline">全链路</a><a data-magnetic href="#ai-tools">AI工具</a>
+      <a data-magnetic href="#achievements">战绩</a><a data-magnetic href="#highlights">作品</a><a data-magnetic href="#pipeline">全链路</a><a data-magnetic href="#ai-tools">知识库</a>
     </nav>
   </div>
 </div>
@@ -291,22 +297,20 @@
           <div class="avatar-intro">
             <p class="avatar-kicker">ZHAO YIFEI / BEIJING</p>
             <h1 id="hero-title">赵逸飞</h1>
-            <p class="avatar-role">IP操盘手 · 视觉内容创作者</p>
-            <p class="pf-career-intent">求职意向：IP 编导 / 短视频内容操盘 · 坐标北京</p>
-            <div class="pf-career-row">
-  <a class="pf-career-download" data-resume-download target="_blank" rel="noopener" download="赵逸飞-IP编导-简历.pdf">下载简历 PDF <span aria-hidden="true">↓</span></a>
-  <button type="button" data-contact-copy="wechat">一键复制微信号</button>
-  <button type="button" data-contact-copy="email">复制邮箱</button>
-</div>
-            <button class="studio-reel-cta" type="button" id="studio-reel-open">▶ 15s 编导高光速览</button>
-            <a class="avatar-link" href="#avatar-resume-title">向下看履历 <span aria-hidden="true">↓</span></a>
+            <p class="avatar-role">教培 IP 编导 · 深度内容创作者</p>
+            <p class="pf-career-intent">求职意向：IP 编导 / 短视频内容编导 · 坐标北京</p>
+            <div class="pf-career-row hero-actions">
+              <button class="studio-reel-cta" type="button" id="studio-reel-open"><span aria-hidden="true">▶</span> 23s 编导高光速览</button>
+              <a class="pf-career-download" data-resume-download target="_blank" rel="noopener" download="赵逸飞-IP编导-简历.pdf">下载简历 PDF <span aria-hidden="true">↓</span></a>
+              <button type="button" data-contact-copy="wechat">一键复制微信号</button>
+            </div>
           </div>
         </div>
         <section class="avatar-resume" aria-labelledby="avatar-resume-title">
           <p class="avatar-kicker">个人履历 / PROFILE</p>
           <h2 id="avatar-resume-title" tabindex="-1">Résumé</h2>
           <dl class="avatar-resume-list">
-            <div><dt>当前身份</dt><dd>IP操盘手</dd></div>
+            <div><dt>目前角色</dt><dd>教培 IP 编导</dd></div>
             <div><dt>创作方向</dt><dd>个人 IP 与内容创作</dd></div>
             <div><dt>所在城市</dt><dd>北京</dd></div>
             <div><dt>个人方向</dt><dd>无限进步</dd></div>
@@ -321,11 +325,11 @@
 <span class="studio-watermark" aria-hidden="true">01</span>
 <header class="pf-head">
   <span class="pf-num" aria-hidden="true">01<small>SEQ</small></span>
-  <h2 id="achievements-title" class="pf-title"><span>战绩与操盘账号</span></h2>
+  <h2 id="achievements-title" class="pf-title"><span>战绩与合作账号</span></h2>
   <div class="pf-head-note"><span lang="en">ACCOUNT PERFORMANCE</span><p>从账号增长、内容产出到可复用的选题资产。</p></div>
 </header>
 <div class="pf-metrics">
-  <article class="pf-account pf-account-main" data-spotlight><span class="pf-reticle" aria-hidden="true"></span><figure class="pf-account-cover"><img src="assets/portfolio/editorial/mia-avatar.webp" alt="北大千千妈妈 Mia真实头像" width="128" height="128" loading="lazy" decoding="async"></figure><div class="pf-account-text"><span class="pf-role-badge">核心操盘 IP</span><h3>北大千千妈妈 <span class="pf-account-name" lang="en">Mia</span></h3><p class="pf-tag">家庭英语启蒙 · 小学规划</p><p>短视频选题、脚本、分镜、实拍与剪辑。围绕家长选品和使用问题持续建设内容。</p></div></article>
+  <article class="pf-account pf-account-main" data-spotlight><span class="pf-reticle" aria-hidden="true"></span><figure class="pf-account-cover"><img src="assets/portfolio/editorial/mia-avatar.webp" alt="北大千千妈妈 Mia真实头像" width="128" height="128" loading="lazy" decoding="async"></figure><div class="pf-account-text"><span class="pf-role-badge">核心编导项目</span><h3>北大千千妈妈 <span class="pf-account-name" lang="en">Mia</span></h3><p class="pf-tag">家庭英语启蒙 · 小学规划</p><p>短视频选题、脚本、分镜、实拍与剪辑。围绕家长选品和使用问题持续建设内容。</p></div></article>
   <article class="pf-meter pf-meter-growth" data-spotlight><span class="pf-reticle" aria-hidden="true"></span><span class="pf-meter-label" lang="en">ACCOUNT GROWTH</span><p class="pf-stat"><span>突破</span> <strong data-count-target="30">30</strong> 万粉</p><p>Mia 项目 · 账号阶段成果</p><figure class="studio-spark" data-studio-chart>
   <svg viewBox="0 0 290 65" role="img" aria-label="已核实粉丝里程碑，约27万到突破30万">
     <path class="studio-chart-grid" d="M8 20H282M8 44H282M8 61H282"/>
@@ -334,8 +338,13 @@
     <circle cx="12" cy="52" r="3"/><circle cx="276" cy="13" r="4"/>
   </svg>
   <figcaption><span data-tip="任职期里程碑起点，约 27 万" tabindex="0">27 万</span><span data-tip="2025 年 11 月突破 30 万" tabindex="0">2025.11 · 30 万</span></figcaption>
-</figure></article><article class="pf-meter pf-meter-output" data-spotlight><span class="pf-reticle" aria-hidden="true"></span><span class="pf-meter-label" lang="en">MONTHLY OUTPUT</span><p class="pf-stat"><span>月均</span> <strong data-count-target="20">20</strong> 条</p><p>Mia 项目 · 短视频产出</p><figure class="studio-output-mark" data-studio-chart tabindex="0" data-tip="月均产出 20 条，每格代表一条">
-<svg viewBox="0 0 180 30" aria-hidden="true"><rect x="2" y="5" width="4" height="20" rx="1"/><rect x="11" y="5" width="4" height="20" rx="1"/><rect x="20" y="5" width="4" height="20" rx="1"/><rect x="29" y="5" width="4" height="20" rx="1"/><rect x="38" y="5" width="4" height="20" rx="1"/><rect x="47" y="5" width="4" height="20" rx="1"/><rect x="56" y="5" width="4" height="20" rx="1"/><rect x="65" y="5" width="4" height="20" rx="1"/><rect x="74" y="5" width="4" height="20" rx="1"/><rect x="83" y="5" width="4" height="20" rx="1"/><rect x="92" y="5" width="4" height="20" rx="1"/><rect x="101" y="5" width="4" height="20" rx="1"/><rect x="110" y="5" width="4" height="20" rx="1"/><rect x="119" y="5" width="4" height="20" rx="1"/><rect x="128" y="5" width="4" height="20" rx="1"/><rect x="137" y="5" width="4" height="20" rx="1"/><rect x="146" y="5" width="4" height="20" rx="1"/><rect x="155" y="5" width="4" height="20" rx="1"/><rect x="164" y="5" width="4" height="20" rx="1"/><rect x="173" y="5" width="4" height="20" rx="1"/></svg><figcaption>每格 1 条 · 月均标尺</figcaption></figure></article><article class="pf-meter pf-meter-library" data-spotlight><span class="pf-reticle" aria-hidden="true"></span><span class="pf-meter-label" lang="en">KNOWLEDGE BASE</span><p class="pf-stat"><span>自建飞书</span><strong>五库</strong></p><p>Mia 项目 · 选题、钩子、成交理由、知识点、观点</p></article>
+</figure></article><article class="pf-meter pf-meter-output" data-spotlight><span class="pf-reticle" aria-hidden="true"></span><span class="pf-meter-label" lang="en">TOP VIDEO</span>
+  <p class="pf-stat"><span>单条最高</span> <strong data-count-target="16">16</strong> 万赞</p>
+  <p>8.6 万分享 · 独立全流程完成</p>
+  <figure class="studio-output-mark" data-studio-chart data-tip="北京中轴线 · 每格代表 1 万赞" tabindex="0">
+    <svg viewBox="0 0 160 30" aria-hidden="true"><rect x="2" y="5" width="5" height="20" rx="1"/><rect x="12" y="5" width="5" height="20" rx="1"/><rect x="22" y="5" width="5" height="20" rx="1"/><rect x="32" y="5" width="5" height="20" rx="1"/><rect x="42" y="5" width="5" height="20" rx="1"/><rect x="52" y="5" width="5" height="20" rx="1"/><rect x="62" y="5" width="5" height="20" rx="1"/><rect x="72" y="5" width="5" height="20" rx="1"/><rect x="82" y="5" width="5" height="20" rx="1"/><rect x="92" y="5" width="5" height="20" rx="1"/><rect x="102" y="5" width="5" height="20" rx="1"/><rect x="112" y="5" width="5" height="20" rx="1"/><rect x="122" y="5" width="5" height="20" rx="1"/><rect x="132" y="5" width="5" height="20" rx="1"/><rect x="142" y="5" width="5" height="20" rx="1"/><rect x="152" y="5" width="5" height="20" rx="1"/></svg>
+    <figcaption>《北京中轴线》</figcaption>
+  </figure></article><article class="pf-meter pf-meter-library" data-spotlight><span class="pf-reticle" aria-hidden="true"></span><span class="pf-meter-label" lang="en">KNOWLEDGE BASE</span><p class="pf-stat"><span>自建飞书</span><strong>五库</strong></p><p>选题、钩子、观点、知识点与成交理由</p><a class="kb-jump" href="#ai-tools" data-open-kb="notes">看调研原句 ↓</a></article>
 </div>
 <div class="pf-matrix"><h3 class="pf-subhead">账号矩阵</h3><div class="pf-accounts"><article class="pf-account" data-spotlight><div class="pf-account-cover"><img src="assets/portfolio/editorial/wang-avatar.webp" alt="学霸老王讲真话真实头像" width="128" height="128" loading="lazy" decoding="async"></div><div class="pf-account-text"><h3>学霸老王讲真话</h3><p class="pf-tag">学习规划 · 教育消费</p><p>策划真人口播与资源清单，参与高收藏作品制作。</p></div></article><article class="pf-account" data-spotlight><div class="pf-account-cover"><img src="assets/portfolio/editorial/hu-avatar.webp" alt="北大胡源讲数学真实头像" width="128" height="128" loading="lazy" decoding="async"></div><div class="pf-account-text"><h3>北大胡源讲数学</h3><p class="pf-tag">高中数学 · 名师 IP</p><p>围绕团队选题撰写名师人设稿和短视频引流稿。</p></div></article></div></div>
 <div class="studio-account-weight" data-studio-chart aria-label="三段账号经历的任职月数占比">
@@ -352,7 +361,7 @@
 <span class="studio-watermark" aria-hidden="true">02</span>
 <header class="pf-head">
   <span class="pf-num" aria-hidden="true">02<small>SEQ</small></span>
-  <h2 id="highlights-title" class="pf-title"><span>爆款作品与编导拆解</span></h2>
+  <h2 id="highlights-title" class="pf-title"><span>代表作品与编导拆解</span></h2>
   <div class="pf-head-note"><span lang="en">SELECTED CASES</span><p>把选题判断、开场设计和内容承接放回作品里看。</p></div>
 </header>
 <span id="portfolio-bridge" class="pf-anchor" aria-hidden="true"></span>
@@ -377,16 +386,16 @@
 <div><h3>本篇目录</h3><div class="pf-chapter-list"><button type="button" data-case-chapter="0">选题切入点</button><button type="button" data-case-chapter="1">受众痛点</button><button type="button" data-case-chapter="2">开头黄金钩子</button><button type="button" data-case-chapter="3">情绪与功能价值</button><button type="button" data-case-chapter="4">变现动作</button></div></div>
 </aside>
 <div class="pf-review-main">
-<header class="pf-review-top"><span id="pf-review-tag"></span><button id="pf-review-close" type="button" aria-label="关闭编导复盘">×</button></header>
+<header class="pf-review-top"><span id="pf-review-tag"></span><button class="modal-close" id="pf-review-close" type="button" aria-label="关闭编导复盘">×</button></header>
 <div class="pf-review-pane">
 <div class="pf-review-player-column" hidden></div>
 <div class="pf-review-scroll" tabindex="0">
-<div class="pf-review-lead"><div><h2 id="pf-review-title"></h2><p id="pf-review-intro"></p><p id="pf-review-credit"></p></div>
+<div class="pf-review-lead"><div><h2 id="pf-review-title"></h2><p id="pf-review-intro"></p><p id="pf-review-credit"></p><strong id="pf-model-tag" hidden></strong></div>
 <figure id="pf-review-visual">
   <div class="pf-review-media">
     <img id="pf-review-cover" alt="" width="1056" height="594" hidden>
     <span id="pf-review-media-status" class="pf-media-unavailable" hidden><span>原片待补</span></span>
-    <a id="pf-review-play" class="pf-review-play" aria-label="观看完整成片" target="_blank" rel="noopener" hidden><span aria-hidden="true">▶</span></a>
+    <a id="pf-review-play" class="pf-review-play" aria-label="查看完整成片" target="_blank" rel="noopener" hidden><span aria-hidden="true">▶</span></a>
     <video id="pf-review-player" playsinline preload="metadata" aria-hidden="true" tabindex="-1" hidden></video>
 
   </div>
@@ -400,23 +409,23 @@
 </div>
 <div class="pf-review-data"><span id="pf-review-data-label"></span><ul id="pf-review-metric"></ul><div id="studio-review-ratio" class="studio-review-ratio"></div></div>
 <section class="pf-chapter" id="pf-review-section-0"><h3>选题切入点</h3><div class="pf-chapter-copy"></div></section><section class="pf-chapter" id="pf-review-section-1"><h3>受众痛点</h3><div class="pf-chapter-copy"></div></section><section class="pf-chapter" id="pf-review-section-2"><h3>开头黄金钩子</h3><div class="pf-chapter-copy"></div></section><section class="pf-chapter" id="pf-review-section-3"><h3>情绪与功能价值</h3><div class="pf-chapter-copy"></div></section><section class="pf-chapter" id="pf-review-section-4"><h3>变现动作</h3><div class="pf-chapter-copy"></div></section><div class="pf-review-actions" aria-label="案例资料">
-  <a id="pf-watch-full" class="pf-review-action pf-watch" target="_blank" rel="noopener" hidden>观看完整成片 ↗</a>
+  <a id="pf-watch-full" class="pf-review-action pf-watch" target="_blank" rel="noopener" hidden>查看完整成片 ↗</a>
   <span id="pf-full-unavailable" class="pf-review-action pf-watch-unavailable" hidden>完整成片暂未收录</span>
   <a id="pf-view-feishu" class="pf-review-action" target="_blank" rel="noopener">查看飞书原文档复盘 ↗</a>
 </div>
-<nav id="pf-review-sources" aria-label="其他案例来源"></nav></div>
+</div>
 </div></div></div></dialog></div></section><section class="pf-section" id="pipeline" aria-labelledby="pipeline-title"><div class="shell">
 <span class="studio-watermark" aria-hidden="true">03</span>
 <header class="pf-head">
   <span class="pf-num" aria-hidden="true">03<small>SEQ</small></span>
-  <h2 id="pipeline-title" class="pf-title"><span>IP 操盘全链路</span></h2>
+  <h2 id="pipeline-title" class="pf-title"><span>IP 内容制作全链路</span></h2>
   <div class="pf-head-note"><span lang="en">PRODUCTION PIPELINE</span><p>从市场判断到拍摄交付，用过程材料呈现每一步。</p></div>
 </header>
 <div class="pf-workflow">
-  <nav class="pf-workflow-index" aria-label="操盘流程索引">
+  <nav class="pf-workflow-index" aria-label="内容制作流程索引">
     <div class="pf-workflow-index-head"><span lang="en">WORKFLOW</span><span id="pf-workflow-count">01 / 04</span></div>
     <div class="pf-workflow-progress" aria-hidden="true"><span></span></div>
-    <a href="#pf-workflow-1" aria-current="location"><span>01</span><strong>市场与竞品</strong><span aria-hidden="true">↗</span></a><a href="#pf-workflow-2"><span>02</span><strong>策划与生产</strong><span aria-hidden="true">↗</span></a><a href="#pf-workflow-3"><span>03</span><strong>商业变现闭环</strong><span aria-hidden="true">↗</span></a><a href="#pf-workflow-4"><span>04</span><strong>内容资产库</strong><span aria-hidden="true">↗</span></a>
+    <a href="#pf-workflow-1" aria-current="location"><span>01</span><strong>市场与竞品</strong><span aria-hidden="true">↗</span></a><a href="#pf-workflow-2"><span>02</span><strong>策划与生产</strong><span aria-hidden="true">↗</span></a><a href="#pf-workflow-3"><span>03</span><strong>商业变现闭环</strong><span aria-hidden="true">↗</span></a><a href="#pf-workflow-4"><span>04</span><strong>脚本与手稿</strong><span aria-hidden="true">↗</span></a>
   </nav>
   <div class="pf-workflow-panels"><article id="pf-workflow-1" class="pf-workflow-step">
   <header><span lang="en">01 / MARKET & AUDIENCE</span><h3>市场与竞品</h3></header>
@@ -436,7 +445,7 @@
       <div class="studio-plan-step"><span>01</span><strong>受众与选题</strong></div>
       <p>从市场热点和同行评论里找家长反复问的问题，按 IP 口吻筛选切口。</p>
       <dl><dt>选题清单</dt><dd>目标家长 · 核心痛点</dd></dl>
-      <button class="studio-evidence " type="button" data-lightbox data-title="选题库" data-kind="项目材料" data-description=""><img src="assets/portfolio/topics.webp" alt="选题库" loading="lazy" decoding="async"  hidden><span>查看凭证 ↗</span></button>
+      <button class="studio-evidence " type="button" data-lightbox data-title="选题库" data-topics data-kind="项目材料" data-description="可横向、纵向滚动查看细节。"><img src="assets/portfolio/topics.webp" data-zoom-src="assets/portfolio/topics.webp" alt="选题库飞书截图" loading="lazy" decoding="async"  hidden><span>查看选题库 ↗</span></button>
     </li>
     <li class="studio-plan-node">
       <div class="studio-plan-step"><span>02</span><strong>内容结构</strong></div>
@@ -468,112 +477,70 @@
       <div tabindex="0" data-tip="用清单、操作示范和实景表达建立信任">干货信任</div>
       <div tabindex="0" data-tip="账号团队承接直播、商品卡和咨询">直播 / 商品卡</div>
     </div>
-    <aside class="studio-audience-note"><span class="studio-mini">前端内容</span><strong>先把产品使用场景讲明白</strong><p>评论区继续承接问题，直播、商品卡及后续咨询由账号团队负责。</p><p class="studio-chart-note">路径示意 · 不含转化率</p><button class="studio-evidence " type="button" data-lightbox data-title="教培短视频变现链路" data-kind="项目材料" data-description=""><img src="assets/portfolio/conversion.webp" alt="教培短视频变现链路" loading="lazy" decoding="async"  hidden><span>查看完整链路 ↗</span></button></aside>
+    <aside class="studio-audience-note"><span class="studio-mini">前端内容</span><strong>先把产品使用场景讲明白</strong><p>评论区继续承接问题，直播、商品卡及后续咨询由账号团队负责。</p><p class="studio-chart-note">路径示意 · 不含转化率</p><button class="studio-evidence " type="button" data-lightbox data-note="注：此为教培行业通用变现认知模型，本人主要负责前端公域拉新与直播间信任蓄水。" data-title="教培短视频变现链路" data-kind="项目材料" data-description=""><img src="assets/portfolio/conversion.webp" alt="教培短视频变现链路" loading="lazy" decoding="async"  hidden><span>查看完整链路 ↗</span></button></aside>
   </div>
 </div></div>
 </article><article id="pf-workflow-4" class="pf-workflow-step">
-  <header><span lang="en">04 / CONTENT LIBRARY</span><h3>内容资产库</h3></header>
-<div class="pf-workflow-body"><div class="studio-viz" data-studio-chart>
-  <header class="studio-viz-head"><h4>「逸飞的库」资产分布</h4><button class="studio-evidence " type="button" data-lightbox
-      data-title="飞书资产库目录" data-kind="飞书《逸飞的库》"
-      data-description="飞书同步索引里的选题、钩子、观点、知识和成交目录。"><img src="assets/portfolio/editorial/library-directory-thumb.webp"
-        data-zoom-src="assets/portfolio/editorial/library-directory.webp" alt="飞书《逸飞的库》五类素材目录" loading="lazy" decoding="async" hidden><span>查看项目凭证 ↗</span></button></header>
-  <div class="studio-chart-split">
-    <div><div class="studio-meter-chart"><div class="studio-meter-row" tabindex="0" data-tip="选题库 · 58 条"><span>选题库</span><i style="--bar:0.96667"><b></b></i><strong>58 条</strong></div><div class="studio-meter-row" tabindex="0" data-tip="钩子库 · 57 条"><span>钩子库</span><i style="--bar:0.95000"><b></b></i><strong>57 条</strong></div><div class="studio-meter-row" tabindex="0" data-tip="观点库 · 58 条"><span>观点库</span><i style="--bar:0.96667"><b></b></i><strong>58 条</strong></div><div class="studio-meter-row" tabindex="0" data-tip="知识库 · 42 条"><span>知识库</span><i style="--bar:0.70000"><b></b></i><strong>42 条</strong></div><div class="studio-meter-row" tabindex="0" data-tip="成交库 · 49 条"><span>成交库</span><i style="--bar:0.81667"><b></b></i><strong>49 条</strong></div></div><p class="studio-chart-note">飞书同步索引 · 各栏分别计数</p></div>
-    <aside class="studio-audience-note"><span class="studio-mini">同一条素材</span><strong>校内英语跟不上</strong><ol class="studio-library-sample"><li><b>选题</b> 当下优先练什么</li><li><b>钩子</b> 开头点名家长的处境</li><li><b>成交理由</b> 讲清课程交付与日常安排</li></ol></aside>
-  </div>
-</div></div>
-</article></div>
-</div></div></section><section class="pf-section" id="ai-tools" aria-labelledby="ai-tools-title"><div class="shell">
+<header><span lang="en">04 / SCRIPT NOTES</span><h3>从大纲到拍摄手稿</h3></header>
+<div class="pf-workflow-body">
+<div class="studio-viz kb-source">
+<div><small>分级阅读第一周</small><h4>家长买回一套书，第一晚怎么读？</h4>
+<p>我先把选书、试读和复盘排成一周的任务。写到「陪读」时，把这两个字换成镜头能拍到的三个动作，听一句、指一次、跟着说。</p>
+<p>AI 辅助整理调研、试写口播，我来定第一句和镜头顺序。同类视频从选题到口播初稿，我过去要用约 5 小时，现在约 1 小时。</p>
+<a href="#ai-tools" data-open-kb="edit" class="kb-jump">看分级书改稿对照 ↓</a></div>
+<div class="kb-proofs"><button type="button" data-lightbox data-title="大纲工作台" data-description="分级阅读第一周 · 编辑与预览" data-kind="分级阅读第一周"><img loading="lazy" src="assets/portfolio/editorial/workbench-preview.webp" data-zoom-src="assets/portfolio/editorial/workbench-full.webp" alt="分级阅读第一周 · 编辑与预览"><span>大纲工作台　↗</span></button><button type="button" data-lightbox data-title="手写笔记" data-description="分级阅读第一周 · 选书、陪读与复盘" data-kind="分级阅读第一周"><img loading="lazy" src="assets/portfolio/editorial/reading-preview.webp" data-zoom-src="assets/portfolio/editorial/reading-full.webp" alt="分级阅读第一周 · 选书、陪读与复盘"><span>手写笔记　↗</span></button></div></div></div></article></div></div></div></section>
+<section class="pf-section" id="ai-tools" aria-labelledby="ai-tools-title"><div class="shell">
 <span class="studio-watermark" aria-hidden="true">04</span>
 <header class="pf-head">
-  <span class="pf-num" aria-hidden="true">04<small>SEQ</small></span>
-  <h2 id="ai-tools-title" class="pf-title"><span>AI 提效与方法论</span></h2>
-  <div class="pf-head-note"><span lang="en">WORKFLOW LAB</span><p>让选题、文案和视觉试稿变成可以复用的工作流。</p></div>
+<span class="pf-num" aria-hidden="true">04<small>SEQ</small></span>
+<h2 id="ai-tools-title" class="pf-title"><span>我的编导知识库</span></h2>
+<div class="pf-head-note"><span lang="en">DIRECTOR’S NOTES</span><p>一句开场，接什么画面？</p></div>
 </header>
-<div class="pf-ai-grid"><div class="pf-tech-list">
-<article class="pf-tech-entry" data-active="true">
-  <button data-spotlight class="pf-tech" data-tech-index="0" type="button" aria-expanded="true" aria-controls="pf-tech-panel-1">
-    <span class="studio-tool-mark" aria-hidden="true"></span>
-    <span class="pf-tech-copy"><span class="pf-tech-id" lang="en">TOOL / 01</span><strong>AI 小工具工作台</strong><span class="pf-tech-copy-line">从调研里确定标题、开场和脚本初稿。</span></span>
-    <span class="pf-tech-arrow" aria-hidden="true">⌄</span>
-  </button>
-  <div class="pf-tech-expand" id="pf-tech-panel-1">
-    <div class="pf-tech-expand-clip">
-      <div class="pf-tech-detail">
-        <ol><li><span class="pf-tech-step-num" aria-hidden="true">01</span><div><strong>输入家长问题</strong><p>列清家长遇到的事、视频要回答的问题和账号的说话风格。</p></div></li><li><span class="pf-tech-step-num" aria-hidden="true">02</span><div><strong>匹配钩子并自查</strong><p>对照热点、同行评论和 IP 语气试开场，检查效果承诺和引流表达。</p></div></li><li><span class="pf-tech-step-num" aria-hidden="true">03</span><div><strong>输出大纲和初稿</strong><p>生成可拍的大纲和脚本初稿，按拍摄任务整理分镜，由人工审定。</p></div></li></ol>
-        <div class="pf-tech-detail-footer"><strong class="pf-tech-result">选题到初稿 5h → 1h</strong><button type="button" class="studio-evidence pf-tech-source" data-lightbox data-title="AI 工作台框架" data-kind="工作流资料" data-description="大纲转笔记的编辑和预览界面"><img src="assets/portfolio/editorial/workbench-full.webp" alt="AI 工作台框架" hidden><span>查看工作台凭证 ↗</span></button></div>
-      </div>
-    </div>
-  </div>
-</article>
-<article class="pf-tech-entry" data-active="false">
-  <button data-spotlight class="pf-tech" data-tech-index="1" type="button" aria-expanded="false" aria-controls="pf-tech-panel-2">
-    <span class="studio-tool-mark" aria-hidden="true"></span>
-    <span class="pf-tech-copy"><span class="pf-tech-id" lang="en">TOOL / 02</span><strong>方法论沉淀</strong><span class="pf-tech-copy-line">把一条内容拆成下次还能用的制作步骤。</span></span>
-    <span class="pf-tech-arrow" aria-hidden="true">⌄</span>
-  </button>
-  <div class="pf-tech-expand" id="pf-tech-panel-2" inert>
-    <div class="pf-tech-expand-clip">
-      <div class="pf-tech-detail">
-        <ol><li><span class="pf-tech-step-num" aria-hidden="true">01</span><div><strong>拆出执行顺序</strong><p>从《分级阅读第一周》大纲提取先选书、再试读、最后复盘的顺序。</p></div></li><li><span class="pf-tech-step-num" aria-hidden="true">02</span><div><strong>把步骤写进镜头</strong><p>每一步写清观众要看到什么、口播要解释什么。</p></div></li><li><span class="pf-tech-step-num" aria-hidden="true">03</span><div><strong>按反馈调整</strong><p>用收藏、转发和家长追问判断哪些步骤值得留，哪些还要补讲。</p></div></li></ol>
-        <div class="pf-tech-detail-footer"><button type="button" class="studio-evidence pf-tech-source" data-lightbox data-title="分级阅读第一周" data-kind="工作流资料" data-description="手写大纲笔记"><img src="assets/portfolio/editorial/reading-full.webp" alt="分级阅读第一周" hidden><span>查看手写笔记 ↗</span></button></div>
-      </div>
-    </div>
-  </div>
-</article>
-<article class="pf-tech-entry" data-active="false">
-  <button data-spotlight class="pf-tech" data-tech-index="2" type="button" aria-expanded="false" aria-controls="pf-tech-panel-3">
-    <span class="studio-tool-mark" aria-hidden="true"></span>
-    <span class="pf-tech-copy"><span class="pf-tech-id" lang="en">TOOL / 03</span><strong>个人 AI 知识库</strong><span class="pf-tech-copy-line">把调研和复盘沉淀成写下一条时能检索的材料。</span></span>
-    <span class="pf-tech-arrow" aria-hidden="true">⌄</span>
-  </button>
-  <div class="pf-tech-expand" id="pf-tech-panel-3" inert>
-    <div class="pf-tech-expand-clip">
-      <div class="pf-tech-detail">
-        <ol><li><span class="pf-tech-step-num" aria-hidden="true">01</span><div><strong>按用途入库</strong><p>把选题、钩子、成交理由、知识点和观点归入飞书五库。</p></div></li><li><span class="pf-tech-step-num" aria-hidden="true">02</span><div><strong>按场景查找</strong><p>在 Obsidian 串联账号、家长问题与案例，写稿前先找已核实材料。</p></div></li><li><span class="pf-tech-step-num" aria-hidden="true">03</span><div><strong>定稿后回写</strong><p>保留能复用的写法、素材出处与修改原因，方便下次查证。</p></div></li></ol>
-        <div class="pf-tech-detail-footer"><button type="button" class="studio-evidence pf-tech-source" data-lightbox data-title="飞书知识库" data-kind="工作流资料" data-description="短视频与 AI 工具资料沉淀"><img src="assets/portfolio/editorial/knowledge-full.webp" alt="飞书知识库" hidden><span>查看知识库凭证 ↗</span></button></div>
-      </div>
-    </div>
-  </div>
-</article>
-</div>
-<div class="studio-flow-column">
-  <section class="studio-flow-board" data-studio-chart aria-labelledby="studio-flow-title">
-    <header class="studio-viz-head"><h4 id="studio-flow-title">节点工作流</h4></header>
-      <div class="studio-flow-view" data-flow-view="0"><div class="studio-flow-paper"><div class="studio-node-line"><svg class="studio-flow-wires" viewBox="0 0 360 40" preserveAspectRatio="none" aria-hidden="true"><path d="M28 20H331"/><path class="studio-wire-pulse" d="M28 20H331"/></svg><button type="button" class="studio-node" data-flow-node data-flow-note="先写明这条视频要解决的家长问题、受众和账号口吻。" aria-pressed="true"><span>01</span><strong>痛点输入</strong></button><button type="button" class="studio-node" data-flow-node data-flow-note="对照热点和同行评论试写开场，检查效果承诺和引流表达。" aria-pressed="false"><span>02</span><strong>AI 钩子 / 合规</strong></button><button type="button" class="studio-node" data-flow-node data-flow-note="输出初稿和镜头任务，拍摄前由人工审定。" aria-pressed="false"><span>03</span><strong>分镜大纲</strong></button></div><p class="studio-node-detail" aria-live="polite">先写明这条视频要解决的家长问题、受众和账号口吻。</p></div></div>
-      <div class="studio-flow-view" data-flow-view="1" hidden><div class="studio-flow-paper"><div class="studio-node-line"><svg class="studio-flow-wires" viewBox="0 0 360 40" preserveAspectRatio="none" aria-hidden="true"><path d="M28 20H331"/><path class="studio-wire-pulse" d="M28 20H331"/></svg><button type="button" class="studio-node" data-flow-node data-flow-note="从分级阅读大纲里提取选书、试读和复盘三个步骤。" aria-pressed="true"><span>01</span><strong>拆出步骤</strong></button><button type="button" class="studio-node" data-flow-node data-flow-note="分清哪些要口播解释，哪些靠实物图示传达。" aria-pressed="false"><span>02</span><strong>写进镜头</strong></button><button type="button" class="studio-node" data-flow-node data-flow-note="按收藏、转发和家长追问调整下一条要补讲的内容。" aria-pressed="false"><span>03</span><strong>反馈复盘</strong></button></div><p class="studio-node-detail" aria-live="polite">从分级阅读大纲里提取选书、试读和复盘三个步骤。</p></div></div>
-      <div class="studio-flow-view" data-flow-view="2" hidden><div class="studio-flow-paper"><div class="studio-node-line"><svg class="studio-flow-wires" viewBox="0 0 360 40" preserveAspectRatio="none" aria-hidden="true"><path d="M28 20H331"/><path class="studio-wire-pulse" d="M28 20H331"/></svg><button type="button" class="studio-node" data-flow-node data-flow-note="把选题、钩子、成交理由、知识点和观点归库。" aria-pressed="true"><span>01</span><strong>五库归档</strong></button><button type="button" class="studio-node" data-flow-node data-flow-note="按账号、家长问题和使用场景回看已有素材。" aria-pressed="false"><span>02</span><strong>按场景检索</strong></button><button type="button" class="studio-node" data-flow-node data-flow-note="保留通过的写法、出处和修改原因。" aria-pressed="false"><span>03</span><strong>定稿回写</strong></button></div><p class="studio-node-detail" aria-live="polite">把选题、钩子、成交理由、知识点和观点归库。</p></div></div>
-  </section>
-  <section class="pf-stack studio-flow-deck" aria-label="工作台预览与凭证">
-    <div class="studio-deck-head">
-      <h4 class="studio-preview-caption" id="pf-stack-caption" aria-live="polite">AI 工作台框架</h4>
-      <button class="pf-stack-zoom studio-flow-evidence" type="button" data-lightbox data-title="AI 工作台框架" data-kind="工作流资料" data-description="大纲转笔记的编辑和预览界面">查看项目凭证 ↗</button>
-    </div>
-    <div class="pf-stack-stage">
-      <div class="pf-stack-hit" tabindex="0" role="group" aria-label="资料预览，可拖动或按左右方向键切换">
-        <figure class="pf-stack-card" data-stack-card="0" data-depth="0" data-title="AI 工作台框架" data-description="大纲转笔记的编辑和预览界面"><img src="assets/portfolio/editorial/workbench-preview.webp" data-zoom-src="assets/portfolio/editorial/workbench-full.webp" alt="AI 工作台框架" decoding="async"></figure>
-        <figure class="pf-stack-card" data-stack-card="1" data-depth="1" data-title="分级阅读第一周" data-description="手写大纲笔记"><img src="assets/portfolio/editorial/reading-preview.webp" data-zoom-src="assets/portfolio/editorial/reading-full.webp" alt="分级阅读第一周" decoding="async"></figure>
-        <figure class="pf-stack-card" data-stack-card="2" data-depth="2" data-title="飞书知识库" data-description="短视频与 AI 工具资料沉淀"><img src="assets/portfolio/editorial/knowledge-preview.webp" data-zoom-src="assets/portfolio/editorial/knowledge-full.webp" alt="飞书知识库" decoding="async"></figure>
-      </div>
-    </div>
-    <div class="pf-stack-controls">
-      <button type="button" class="pf-stack-prev" aria-label="上一张工作流卡片">←</button>
-      <span id="pf-stack-count" aria-live="polite">01 / 03</span>
-      <button type="button" class="pf-stack-next" aria-label="下一张工作流卡片">→</button>
-    </div>
-  </section>
-  <figure class="studio-time-comparison" data-studio-chart>
-<header class="studio-viz-head"><h4>单条选题至初稿</h4><strong>节省 80%</strong></header>
-<div class="studio-time-row" tabindex="0" data-tip="调研与初稿，优化前约 5 小时"><span>优化前</span><i style="--bar:1"><b></b></i><strong>5.0h</strong></div>
-<div class="studio-time-row" tabindex="0" data-tip="调研与初稿，优化后约 1 小时"><span>工作流</span><i style="--bar:.2"><b></b></i><strong>1.0h</strong></div>
-</figure></div></div></div></section>
-    </div>
-
+<div class="kb-tabs" role="group" aria-label="知识库分类"><button type="button" data-kb="main" aria-pressed="true" aria-controls="film"><i>01</i>成片拆解</button><button type="button" data-kb="main" aria-pressed="false" aria-controls="notes"><i>02</i>选题与钩子</button><button type="button" data-kb="main" aria-pressed="false" aria-controls="edit"><i>03</i>改稿对照</button></div>
+<div class="kb-desk" data-deck="main" id="film">
+<div class="kb-shelf"><div class="kb-label">MIA　/　作品选段</div>
+<div class="kb-list" role="group" aria-label="选择作品"><button class="kb-item" type="button" data-kb="clips" aria-pressed="true" aria-controls="clip-animation"><img src="assets/portfolio/editorial/kb-animation.jpg?v=cf76b6b9df" alt=""><span>三部英语动画<small>资源清单 · 4.2 秒</small></span><em aria-hidden="true">›</em></button><button class="kb-item" type="button" data-kb="clips" aria-pressed="false" aria-controls="clip-phone"><img src="assets/portfolio/editorial/kb-phone.jpg?v=81d6fd6b61" alt=""><span>孩子该买手机吗<small>家庭决策 · 4.2 秒</small></span><em aria-hidden="true">›</em></button><button class="kb-item" type="button" data-kb="clips" aria-pressed="false" aria-controls="clip-axis"><img src="assets/portfolio/editorial/kb-axis.jpg?v=413be00f15" alt=""><span>北京中轴线<small>实景跟拍 · 4.6 秒</small></span><em aria-hidden="true">›</em></button></div></div><article class="kb-detail" data-deck="clips" id="clip-animation" >
+<video controls playsinline preload="none" aria-label="三部英语动画成片节选" poster="assets/portfolio/editorial/kb-animation.jpg?v=cf76b6b9df" src="assets/videos/animation-preview.mp4"></video>
+<div class="kb-copy"><small>01　/　资源清单</small><h3>报出片名的那一秒，<br>让家长看到这部动画。</h3><p>口播说到《Wow English》，画面中间就切进节目片段。上方的「三部动画片」一直留着。</p><p>只报英文名，家长可能记不住。给一帧角色和画风，他们下次找片时就有了参照。</p><div class="kb-line"><small>下次拍摄</small><p>做片单时，画面负责认片，口播留给「适合谁、怎么用」。</p></div>
+<button type="button" class="kb-action" data-kb-review="animation">查看这条作品的完整复盘 <span>↗</span></button></div></article><article class="kb-detail" data-deck="clips" id="clip-phone" hidden>
+<video controls playsinline preload="none" aria-label="孩子该买手机吗成片节选" poster="assets/portfolio/editorial/kb-phone.jpg?v=81d6fd6b61" src="assets/videos/phone-preview.mp4"></video>
+<div class="kb-copy"><small>02　/　家庭决策</small><h3>先用手势叫停，<br>再对比「一次」和「一万次」。</h3><p>手掌向前，画面打出「千万不能给孩子买手机」。接着伸出一根手指，说不买手机就得罪孩子一次。</p><p>后面把「一次」换成「一万次」，再讲约好每天只玩一小时，后来却天天争吵。结尾回到「这一次」。</p><div class="kb-line"><small>下次拍摄</small><p>先找一组有反差的词，再让手势和字幕跟着这两个词走。</p></div>
+<button type="button" class="kb-action" data-kb-review="phone">查看这条作品的完整复盘 <span>↗</span></button></div></article><article class="kb-detail" data-deck="clips" id="clip-axis" hidden>
+<video controls playsinline preload="none" aria-label="北京中轴线成片节选" poster="assets/portfolio/editorial/kb-axis.jpg?v=413be00f15" src="assets/videos/axis-preview.mp4"></video>
+<div class="kb-copy"><small>03　/　实景跟拍</small><h3>十岁孩子讲中轴线，<br>多久能听见她开口？</h3><p>跟拍孩子走向场馆，标题交代她要给谁讲、讲什么。镜头转进车内，直接听她用英语试讲。</p><p>现场画面能交代活动规模，车里这一句却能让家长自己判断孩子说得怎么样。所以我把试讲放在前面。</p><div class="kb-line"><small>下次拍摄</small><p>拍学习成果，先交代任务，紧接着保留孩子独立完成的一小段。</p></div>
+<button type="button" class="kb-action" data-kb-review="axis">查看这条作品的完整复盘 <span>↗</span></button></div></article></div>
+<div class="kb-desk" id="notes" data-deck="main" hidden>
+<div class="kb-shelf"><div class="kb-label">调研摘录　/　选读 3 条</div><div class="kb-list" role="group" aria-label="选择调研记录"><button type="button" class="kb-item" data-kb="record" aria-pressed="true" aria-controls="rec-0"><i>01</i><span>假期游戏<small>反常识</small></span><em aria-hidden="true">›</em></button><button type="button" class="kb-item" data-kb="record" aria-pressed="false" aria-controls="rec-1"><i>02</i><span>校内英语<small>点名处境</small></span><em aria-hidden="true">›</em></button><button type="button" class="kb-item" data-kb="record" aria-pressed="false" aria-controls="rec-2"><i>03</i><span>期末试卷<small>时间窗口</small></span><em aria-hidden="true">›</em></button></div><p class="kb-index">飞书收录 58 条，48 条附原片链接</p></div><article data-deck="record" class="kb-note" id="rec-0" >
+<div class="kb-note-head"><small>调研原句　/　2026-01-26</small><a href="https://www.douyin.com/video/7599306354834099483" target="_blank" rel="noopener noreferrer">抖音原片 ↗</a></div>
+<blockquote>“不让孩子玩游戏的不是好家长。”</blockquote><p class="kb-question">选题　假期担心孩子一直玩电子游戏，可以换成什么游戏？</p>
+<div class="kb-columns"><div><small>我的判断</small><p>这句话容易让人以为，老师在支持孩子玩电子游戏。转折要尽早落到桌游上，别让家长带着误会听完整段。</p></div><div><small>试写下一镜</small><p>下一镜拍孩子把平板放下，伸手摸一张桌游牌。</p></div></div>
+<details><summary>展开这条素材的入库笔记</summary><b>观点</b><p>可别说你的孩子没有专注力了，他只是没有找到他喜欢专注的事情而已。</p><b>知识点</b><p>不想让孩子玩屏幕游戏时，可以用拉密等桌游练互动、计算和逻辑，让孩子失败后换办法重试。</p></details></article><article data-deck="record" class="kb-note" id="rec-1" hidden>
+<div class="kb-note-head"><small>调研原句　/　2025-12-05</small><a href="https://www.douyin.com/video/7580193843673435455" target="_blank" rel="noopener noreferrer">抖音原片 ↗</a></div>
+<blockquote>“如果您的孩子现在课内英语的成绩都跟不上，让您特别焦虑的话，一定要看看这条视频。”</blockquote><p class="kb-question">选题　孩子校内英语跟不上，眼下优先练什么？</p>
+<div class="kb-columns"><div><small>我的判断</small><p>「课内」两个字就把范围缩小了。家长担心的是眼下的成绩，完整的启蒙路线可以留给另一条。</p></div><div><small>试写下一镜</small><p>第一屏只留一个问题，今晚先背词，还是先做阅读？</p></div></div>
+<details><summary>展开这条素材的入库笔记</summary><b>观点</b><p>家长更擅长的事，不是创造一个计划，而是执行一个任务。</p><b>知识点</b><p>只补校内英语时，先拓展词汇量，再做适当的阅读练习。</p></details></article><article data-deck="record" class="kb-note" id="rec-2" hidden>
+<div class="kb-note-head"><small>调研原句　/　2026-01-20</small><a href="https://www.douyin.com/video/7597370832184266024" target="_blank" rel="noopener noreferrer">抖音原片 ↗</a></div>
+<blockquote>“其实考完试的三天，是本学期最重要的三天。”</blockquote><p class="kb-question">选题　期末考完怎么分析数学卷，找寒假先补的三个单元？</p>
+<div class="kb-columns"><div><small>我的判断</small><p>「三天」让家长在意眼前这张卷子。下一步如果还在讲复习很重要，就浪费了这句开场。</p></div><div><small>试写下一镜</small><p>把试卷放到教材目录旁，圈出错题最多的三个单元。</p></div></div>
+<details><summary>展开这条素材的入库笔记</summary><b>观点</b><p>我们要追求的是高概率，而不是绝对的正确率。</p><b>知识点</b><p>把试卷错题按教材目录归类，优先补前三个薄弱单元，用已有练习或更换题目数字和情境做变式。</p></details></article></div>
+<article class="kb-edit" id="edit" data-deck="main" hidden>
+<div class="kb-copy"><small>分镜样稿　/　待实拍验证</small><h3>把第 46 秒的动作，<br>提到第一镜。</h3>
+<div class="kb-old"><small>原稿　00:46</small><p>先说分级书买回家没拆，等到第 46 秒才安排指图带读。</p></div>
+<div class="kb-line"><small>拟改　00:00</small><p>“孩子不肯翻书？今晚先试这一页。”</p><p>俯拍翻开书，手指落在图上。先听一句，再指一次。</p></div>
+<p>家长点进来想看怎么带读。把演示放到前 5 秒，后续再看开头留存和带读相关的提问有没有变化。</p>
+</div><button type="button" data-lightbox class="kb-sheet" data-kind="改稿对照" data-title="家里分级书吃灰" data-description="分镜改写方案，待实拍验证">
+  <strong class="kb-sheet-summary"><b>原稿第 46 秒</b><i aria-hidden="true">→</i><b>拟提至第 1 镜</b></strong>
+  <em>指图带读，开场就演示</em>
+  <img src="assets/portfolio/editorial/rewrite.png?v=c883a19733" data-zoom-src="assets/portfolio/editorial/rewrite.png?v=c883a19733" loading="lazy" alt="分级书改稿前后与分镜设计"><span>放大查看分镜样稿 ↗</span></button>
+</article></div></section></div>
+<dialog id="resume-preview" aria-label="简历预览">
+  <button class="modal-close" type="button" aria-label="关闭简历预览">×</button>
+  <div class="resume-viewport" tabindex="0"><img src="assets/portfolio/editorial/resume-preview.png?v=e51fdafb38" loading="lazy" alt="赵逸飞个人简历"></div>
+</dialog>
 <dialog class="studio-reel" id="studio-reel" aria-labelledby="studio-reel-heading">
   <div class="studio-reel-layout">
     <div class="studio-reel-film">
-      <video id="studio-reel-video" playsinline preload="none" poster="assets/portfolio/editorial/showreel-poster.webp" data-src="assets/videos/studio-showreel.mp4"></video>
+      <video id="studio-reel-video" playsinline preload="none" poster="assets/portfolio/editorial/showreel-poster.webp?v=19c8de29a5" data-src="assets/videos/studio-showreel.mp4?v=0e406d58a7"></video>
       <div class="studio-controls">
   <button type="button" data-screen-play aria-label="播放">▶</button>
   <label class="studio-scrub"><span class="studio-sr">播放进度</span><input data-screen-seek type="range" min="0" max="100" step=".1" value="0"></label>
@@ -582,23 +549,37 @@
 </div>
     </div>
     <div class="studio-reel-copy">
-      <span class="studio-mini">SHOWREEL / 00:15</span>
+      <span class="studio-mini">SHOWREEL / 00:23</span>
       <h2 id="studio-reel-heading">编导高光速览</h2>
-      <p>三个片段，点击切到对应镜头。</p>
+      <p>四个片段，点击切到对应镜头。</p>
       <div class="studio-reel-chapters" role="group" aria-label="高光片段">
-        <button type="button" data-reel-time="0" aria-pressed="true"><time>00:00</time><span><strong>《千万不能给孩子买手机！》</strong><small>坐姿口播，先抛出手机使用争议</small></span><b aria-hidden="true">↗</b></button>
-        <button type="button" data-reel-time="5" aria-pressed="false"><time>00:05</time><span><strong>《三部神级动画轻松搞定英语启蒙》</strong><small>从真人口播切到节目画面，给出资源示例</small></span><b aria-hidden="true">↗</b></button>
-        <button type="button" data-reel-time="10" aria-pressed="false"><time>00:10</time><span><strong>《做好这五件事，孩子学习更轻松》</strong><small>用手写笔记特写呈现学习方法</small></span><b aria-hidden="true">↗</b></button>
+        <button type="button" data-reel-time="0" aria-pressed="true"><time>00:00</time><span><strong>《十岁小学生给老外纯英讲解 北京中轴线历史》</strong><small>16 万赞 · 从现场跟拍切到车内问答</small></span><b aria-hidden="true">↗</b></button>
+        <button type="button" data-reel-time="8" aria-pressed="false"><time>00:08</time><span><strong>《千万不能给孩子买手机！》</strong><small>坐姿口播，先抛出手机使用争议</small></span><b aria-hidden="true">↗</b></button>
+        <button type="button" data-reel-time="13" aria-pressed="false"><time>00:13</time><span><strong>《三部神级动画轻松搞定英语启蒙》</strong><small>从真人口播切到节目画面，给出资源示例</small></span><b aria-hidden="true">↗</b></button>
+        <button type="button" data-reel-time="18" aria-pressed="false"><time>00:18</time><span><strong>《做好这五件事 孩子学习更轻松》</strong><small>用手写笔记特写呈现学习方法</small></span><b aria-hidden="true">↗</b></button>
       </div>
-      <button id="studio-reel-close" type="button" aria-label="关闭高光速览">×</button>
+      <button class="modal-close" id="studio-reel-close" type="button" aria-label="关闭高光速览">×</button>
     </div>
   </div>
 </dialog>
     <dialog class="lightbox" id="lightbox" aria-label="作品大图预览">
-      <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭大图">×</button>
+      <button class="lightbox-close modal-close" id="lightbox-close" type="button" aria-label="关闭大图">×</button>
       <div class="lightbox-inner">
-        <img id="lightbox-image" alt="">
-        <div class="lightbox-meta"><span id="lightbox-kind"></span><h3 id="lightbox-title"></h3><p id="lightbox-description"></p><a id="pf-lightbox-original" target="_blank" rel="noopener" hidden>打开原尺寸 ↗</a><a id="pf-lightbox-source" target="_blank" rel="noopener" hidden>打开飞书原表 ↗</a></div>
+        <div id="proof-viewport">
+          <img id="lightbox-image" alt="">
+          <section id="topic-sheet" hidden>
+            <table aria-label="站内作品选题整理">
+              <thead><tr><th scope="col">选题</th><th scope="col">切入点</th><th scope="col">钩子</th><th scope="col">参考链接</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </section>
+        </div>
+        <div class="lightbox-meta"><span id="lightbox-kind"></span><h3 id="lightbox-title"></h3><p id="lightbox-description"></p>
+          <div id="topic-tools" hidden>
+            <button type="button" id="topic-switch">看飞书截图</button>
+            <button type="button" id="topic-scale" aria-pressed="false" hidden>放大局部 ＋</button>
+          </div><a id="pf-lightbox-original" target="_blank" rel="noopener" hidden>打开原尺寸 ↗</a><a id="pf-lightbox-source" target="_blank" rel="noopener" hidden>打开飞书原表 ↗</a></div>
+        <p id="proof-note" hidden></p>
       </div>
     </dialog>
 
@@ -608,7 +589,7 @@
           <div class="section-kicker">05 / SAY HELLO</div>
           <h2 class="contact-title">聊聊下一件作品</h2>
           <p class="contact-copy">如果你也在做个人 IP 或内容创作，欢迎来聊聊你的想法。</p>
-          <p class="pf-career-intent">求职意向：IP 编导 / 短视频内容操盘 · 坐标北京</p>
+          <p class="pf-career-intent">求职意向：IP 编导 / 短视频内容编导 · 坐标北京</p>
         </div>
         <div class="contact-actions">
           <div class="pf-career-row">
@@ -625,7 +606,7 @@
   <footer class="shell"><span>© 2026 <strong>赵逸飞</strong> · 个人简历</span><a class="back-top" href="#top">回到顶部 <span aria-hidden="true">↑</span></a></footer>
   <div class="pf-toast" id="pf-toast" role="status" aria-live="polite" aria-atomic="true"></div>
   <script>
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const finePointer = window.matchMedia('(pointer: fine)').matches;
 
     const progressBar = document.querySelector('#progress-bar');
@@ -636,12 +617,13 @@
       scrollFrame = 0;
       const range = document.documentElement.scrollHeight - window.innerHeight;
       const progress = range > 0 ? window.scrollY / range : 0;
-      progressBar.style.width = `${progress * 100}%`;
-      if (storyPath.dataset.length) storyPath.style.strokeDashoffset = `${Number(storyPath.dataset.length) * (1 - progress)}`;
+      progressBar.style.transform = `scaleX(${progress})`;
+      storyInk.style.opacity = reduceMotion.matches ? 1 : progress;
     };
     const scheduleProgress = () => {
       if (!scrollFrame) scrollFrame = window.requestAnimationFrame(paintProgress);
     };
+    reduceMotion.addEventListener('change', scheduleProgress);
     window.addEventListener('scroll', scheduleProgress, { passive: true });
     window.addEventListener('resize', scheduleProgress, { passive: true });
     paintProgress();
@@ -665,37 +647,21 @@
         d += ` C ${x0 + direction*bend} ${y0 + (y1-y0)*.28}, ${x1 - direction*bend} ${y0 + (y1-y0)*.72}, ${x1} ${y1}`;
       }
       storyPath.setAttribute('d', d);
-      const length = storyPath.getTotalLength();
-      storyPath.dataset.length = length;
-      storyPath.style.strokeDasharray = `${length}`;
       paintProgress();
     };
     drawStoryPath();
     window.addEventListener('resize', drawStoryPath, { passive: true });
     if (document.fonts?.ready) document.fonts.ready.then(drawStoryPath);
 
-    if (!reduceMotion && 'IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      document.querySelectorAll('.reveal').forEach((item) => observer.observe(item));
-    } else {
-      document.querySelectorAll('.reveal').forEach((item) => item.classList.add('is-visible'));
-    }
-
-    if (finePointer && !reduceMotion) {
+    if (finePointer && !reduceMotion.matches) {
       document.documentElement.classList.add('cursor-ready');
       const follower = document.querySelector('#pointer-follower');
       document.addEventListener('pointermove', (event) => {
-        follower.style.left = `${event.clientX}px`;
-        follower.style.top = `${event.clientY}px`;
+        if (reduceMotion.matches) return;
+        const active = !!event.target.closest('[data-lightbox], a, button');
+        follower.style.transform = `translate3d(${event.clientX - 19}px,${event.clientY - 19}px,0) scale(${active ? 1.3 : .65})`;
         follower.classList.add('is-on');
-        follower.classList.toggle('is-active', Boolean(event.target.closest('[data-lightbox], a, button')));
+        follower.classList.toggle('is-active', active);
       }, { passive: true });
       document.addEventListener('pointerleave', () => follower.classList.remove('is-on'));
 
@@ -749,7 +715,15 @@
         const image = card.closest('.pf-stack')?.querySelector('.pf-stack-card[data-depth="0"] img') || card.querySelector('img');
         lightboxImage.src = image.dataset.zoomSrc || image.currentSrc || image.src;
         lightboxImage.alt = image.alt;
-        lightboxOriginal.href = lightboxImage.src;
+        if (card.classList.contains('kb-sheet')) {
+          lightboxOriginal.removeAttribute('href');
+          lightboxOriginal.setAttribute('role','button');
+          lightboxOriginal.tabIndex = 0;
+        } else {
+          lightboxOriginal.removeAttribute('role');
+          lightboxOriginal.removeAttribute('tabindex');
+          lightboxOriginal.href = lightboxImage.src;
+        }
         lightboxOriginal.hidden = !image.dataset.zoomSrc;
         lightboxSource.hidden = !card.dataset.source;
         if (card.dataset.source) lightboxSource.href = card.dataset.source;
@@ -757,14 +731,15 @@
         document.querySelector('#lightbox-kind').textContent = card.dataset.kind;
         document.querySelector('#lightbox-title').textContent = card.dataset.title;
         document.querySelector('#lightbox-description').textContent = card.dataset.description;
-        lightbox.showModal();
+        const note = document.getElementById('proof-note');
+        note.textContent = card.dataset.note || '';
+        note.hidden = !note.textContent;
+        lightbox.classList.toggle('has-note', !note.hidden);
+        lightbox.classList.toggle('has-topics', card.hasAttribute('data-topics'));
+        lightbox.classList.toggle('is-rewrite', card.classList.contains('kb-sheet'));
+        portfolioMotion.open(lightbox, card);
       });
     });
-    document.querySelector('#lightbox-close').addEventListener('click', () => lightbox.close());
-    lightbox.addEventListener('click', (event) => {
-      if (event.target === lightbox) lightbox.close();
-    });
-
   </script>
 </body>
 </html>

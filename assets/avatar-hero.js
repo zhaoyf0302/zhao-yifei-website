@@ -3,9 +3,7 @@
   const stage = story.querySelector(".avatar-stage");
   const opening = story.querySelector(".avatar-opening");
   const resume = story.querySelector(".avatar-resume");
-  const heading = resume.querySelector("h2");
   const items = Array.from(resume.querySelectorAll(".avatar-resume-list > div"));
-  const jump = opening.querySelector(".avatar-link");
   const canvas = stage.querySelector("canvas");
   const poster = stage.querySelector(".avatar-poster");
   const textureVersion = new URL(poster.src).search;
@@ -94,7 +92,6 @@
   let progress = 0;
   let velocity = 0;
   let initialPosition = true;
-  let focusResume = false;
   const loadImage = async (src) => {
     const image = new Image();
     image.src = src;
@@ -123,7 +120,6 @@
     if (!active) {
       opening.inert = false;
       resume.inert = false;
-      focusResume = false;
     }
     schedule();
   }
@@ -209,6 +205,9 @@
     const timeInClip = lerp(7.60, 11.40, progress);
     const [headYaw, camera, cameraX, cameraY] = sampleCamera(timeInClip);
     const resumeIn = ease(timeInClip, 7.86, 8.66);
+    if (resumeIn > .04 && stageBox.bottom > top && stageBox.top < innerHeight && !story.hasAttribute('data-resume-seen')) {
+      story.setAttribute('data-resume-seen', '');
+    }
     const introIn = 1 - ease(timeInClip, 7.64, 7.99);
     const visible = stageBox.bottom > top && stageBox.top < window.innerHeight;
     const frontSize = mobile ? Math.min(height * .82, width * 1.60) : Math.min(height * .99, width * .65);
@@ -254,11 +253,6 @@
       item.style.setProperty("--item-in", amount.toFixed(3));
       item.style.setProperty("--item-shift", `${14 * (1 - amount)}px`);
     });
-
-    if (focusResume && progress > .70) {
-      focusResume = false;
-      heading.focus({ preventScroll: true });
-    }
 
     if (visible) {
       const ratio = Math.min(devicePixelRatio || 1, 1.65, 2000 / width);
@@ -324,14 +318,6 @@
   canvas.addEventListener("webglcontextrestored", () => {
     unavailable = false;
     syncMotion();
-  });
-  jump.addEventListener("click", (event) => {
-    if (!story.classList.contains("is-interactive") || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const range = story.offsetHeight - stage.offsetHeight;
-    const top = scrollY + story.getBoundingClientRect().top - nav.offsetHeight;
-    focusResume = event.detail === 0;
-    window.scrollTo({ top: top + range * .95, behavior: "smooth" });
   });
 
   syncMotion();

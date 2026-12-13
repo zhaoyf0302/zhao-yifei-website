@@ -1,6 +1,12 @@
 (() => {
   const cases = window.portfolioCases;
-  const metricLabels = { likes: '点赞', favorites: '收藏', shares: '转发' };
+  function modelLabel(work, short = false) {
+    if (!work.model) return '';
+    const {metric, label, name} = work.model;
+    const ratio = Math.round(100 * Number(work.metrics[metric]) / Number(work.metrics.likes));
+    return label + ' ' + ratio + '%' + (short ? '' : ' · ' + name);
+  }
+  const metricLabels = { likes: '点赞', comments: '评论', favorites: '收藏', shares: '分享' };
   document.querySelector('#pf-contact-wechat').textContent = 'WeChat：' + CONTACT_CONFIG.wechat;
   const phoneLink = document.querySelector('#pf-contact-phone');
   phoneLink.href = 'tel:' + CONTACT_CONFIG.phone;
@@ -14,61 +20,9 @@
   const styles = getComputedStyle(document.documentElement);
   const easing = styles.getPropertyValue('--pf-ease').trim();
   const duration = parseInt(styles.getPropertyValue('--pf-time'), 10);
-  const countDuration = 420;
   const finePointer = matchMedia('(hover: hover) and (pointer: fine)');
   const formatPosition = (number, total) =>
     String(number).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
-  const revealedGroups = [
-    '#achievements :is(.pf-meter, .pf-account, .pf-marquee)',
-    '#highlights .pf-carousel-caption',
-    '#ai-tools :is(.pf-tech, .pf-stack)',
-  ];
-
-  function countUp(label) {
-    const goal = Number(label.dataset.countTarget);
-    const start = performance.now();
-    label.textContent = '0';
-    function frame(now) {
-      const time = motion.matches ? 1 : Math.min(1, (now - start) / countDuration);
-      label.textContent = Math.round(goal * (1 - Math.pow(1 - time, 3)));
-      if (time < 1) requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
-
-  if ('IntersectionObserver' in window && !motion.matches) {
-    const reveals = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        if (entry.target.classList.contains('pf-title')) entry.target.dataset.pfMask = 'shown';
-        else entry.target.dataset.pfReveal = 'shown';
-        reveals.unobserve(entry.target);
-      });
-    }, { threshold: .05, rootMargin: '0px 0px 110px 0px' });
-    revealedGroups.forEach(selector => {
-      document.querySelectorAll(selector).forEach((element, index) => {
-        element.dataset.pfReveal = 'pending';
-        element.style.setProperty('--pf-reveal-delay', Math.min(index, 3) * 12 + 'ms');
-        reveals.observe(element);
-      });
-    });
-
-    document.querySelectorAll('.pf-title').forEach(title => {
-      title.dataset.pfMask = 'pending';
-      reveals.observe(title);
-    });
-
-    const counters = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        counters.unobserve(entry.target);
-        const label = entry.target.querySelector('[data-count-target]');
-        if (label && !motion.matches) countUp(label);
-      });
-    }, { threshold: .15, rootMargin: '0px 0px 75px 0px' });
-    document.querySelectorAll('.pf-metrics article:has([data-count-target])').forEach(article => counters.observe(article));
-  }
-
   const workflow = document.querySelector('.pf-workflow');
   const workflowIndex = workflow.querySelector('.pf-workflow-index');
   const workflowLinks = [...workflowIndex.querySelectorAll('a')];
@@ -253,7 +207,7 @@
       status.append(label);
       media.append(status);
     }
-    badge.textContent = work.commercialBadge || work.metrics.likes + ' 赞';
+    badge.textContent = modelLabel(work, true) || work.commercialBadge || work.metrics.likes + ' 赞';
     if (work.preview) {
       const video = document.createElement('video');
       video.className = 'pf-cover-video';
@@ -290,7 +244,7 @@
 
   function formatMetrics(work) {
     const { likes, favorites, shares } = work.metrics;
-    return likes + ' 赞 · ' + favorites + ' 收藏 · ' + shares + ' 转发';
+    return likes + ' 赞 · ' + favorites + ' 收藏 · ' + shares + ' 分享';
   }
 
   function refreshPreview() {
@@ -344,7 +298,8 @@
     });
     screenIndex.textContent = formatPosition(current + 1, total);
     const selected = cases[current];
-    slideLabel.textContent = selected.commercialBadge ? selected.label + ' · ' + selected.commercialBadge : selected.label;
+    slideLabel.classList.toggle('is-model', !!selected.model);
+    slideLabel.textContent = modelLabel(selected) || [selected.label, selected.commercialBadge].filter(Boolean).join(' · ');
     slideTitle.textContent = selected.title;
     slideMetric.textContent = formatMetrics(selected);
     refreshPreview();
@@ -396,7 +351,6 @@
   const reviewCredit = document.querySelector('#pf-review-credit');
   const reviewLead = dialogue.querySelector('.pf-review-lead');
   const playerColumn = dialogue.querySelector('.pf-review-player-column');
-  const reviewSources = document.querySelector('#pf-review-sources');
   const reviewPlayer = document.querySelector('#pf-review-player');
   const mediaStatus = document.querySelector('#pf-review-media-status');
   const reviewControls = document.querySelector('#studio-review-controls');
@@ -409,14 +363,15 @@
     tab.type = 'button';
     tab.className = 'pf-case-tab';
     tab.dataset.case = work.asset;
-    tab.textContent = work.title;
+    tab.textContent = work.shortTitle || work.title;
+    tab.title = work.title;
+    tab.setAttribute('aria-label',work.title);
     return tab;
   });
   dialogue.querySelector('.pf-case-list').replaceChildren(...reviewTabs);
   const chapterButtons = [...dialogue.querySelectorAll('[data-case-chapter]')];
   const reviewChapters = [...dialogue.querySelectorAll('.pf-chapter')];
   const reviewMedia = dialogue.querySelector('.pf-review-media');
-  let reviewTrigger;
   let playbackAttempt = 0;
 
   function resetFullPlayer() {
@@ -439,6 +394,7 @@
     if (!link.dataset.inline) return;
     event.preventDefault();
     if (reviewMedia.hasAttribute('data-video-ready')) {
+      if (reviewPlayer.paused) reviewPlayer.play().catch(() => {});
       reviewControls.querySelector('[data-screen-play]').focus({preventScroll:true});
       return;
     }
@@ -465,7 +421,10 @@
     const selected = cases[index];
     reviewTag.textContent = selected.kind + ' · ' + selected.label;
     reviewTitle.textContent = selected.title;
-    reviewDataLabel.textContent = '作品数据';
+    const modelTag = document.getElementById('pf-model-tag');
+    modelTag.textContent = modelLabel(selected);
+    modelTag.hidden = !selected.model;
+    reviewDataLabel.textContent = '抖音互动 · ' + selected.checked.replaceAll('-', '.');
     reviewMetric.replaceChildren(...Object.entries(metricLabels).map(([key, title]) => {
       const cell = document.createElement('li');
       const amount = document.createElement('strong');
@@ -489,7 +448,7 @@
     reviewVisual.hidden = !poster && !missingPortrait && !inline;
     mediaStatus.hidden = !missingPortrait;
     reviewCover.hidden = !poster;
-    reviewCredit.textContent = selected.caption;
+    reviewCredit.textContent = [selected.author, selected.published.slice(0,10), selected.caption].join(' · ');
     reviewUnavailable.hidden = !!selected.fullVideo;
     for (const link of [reviewPlay,watchFull]) {
       link.hidden = !selected.fullVideo;
@@ -521,23 +480,14 @@
     reviewFeishu.hidden = !feishu;
     if (feishu) reviewFeishu.href = feishu.url;
     else reviewFeishu.removeAttribute('href');
-    reviewSources.replaceChildren(...selected.links.filter(link => link !== feishu && link.url !== selected.fullVideo).map(({ label, url }) => {
-      const link = document.createElement('a');
-      link.href = url;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = label + ' ↗';
-      return link;
-    }));
     reviewTabs.forEach((tab, tabIndex) => tab.setAttribute('aria-current', String(tabIndex === index)));
     chapterButtons.forEach(button => button.removeAttribute('aria-current'));
     reviewScroll.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   function openReview(index, trigger) {
-    reviewTrigger = trigger;
     renderReview(index);
-    dialogue.showModal();
+    portfolioMotion.open(dialogue, trigger);
     reviewIsOpen = true;
     refreshPreview();
     reviewScroll.scrollTo({ top: 0, behavior: 'instant' });
@@ -545,14 +495,13 @@
   }
 
   reviewButton.addEventListener('click', () => openReview(current, reviewButton));
-  reviewClose.addEventListener('click', () => dialogue.close());
-  dialogue.addEventListener('click', event => { if (event.target === dialogue) dialogue.close(); });
   dialogue.addEventListener('close', () => {
+    if (dialogue.open) return;
     resetFullPlayer();
     reviewIsOpen = false;
     hovered = undefined;
     refreshPreview();
-    reviewTrigger?.focus({ preventScroll: true });
+
   });
   reviewTabs.forEach((tab, index) => tab.addEventListener('click', () => renderReview(index)));
   chapterButtons.forEach((button, i) => button.addEventListener('click', () => {
@@ -562,135 +511,44 @@
     chapterButtons.forEach((item, j) => item.setAttribute('aria-current', String(i === j)));
   }));
 
-  const techButtons = [...document.querySelectorAll('[data-tech-index]')];
-  const techPanels = techButtons.map(button => document.getElementById(button.getAttribute('aria-controls')));
-  const stack = document.querySelector('.pf-stack');
-  const stackCards = [...stack.querySelectorAll('[data-stack-card]')];
-  const stackHit = stack.querySelector('.pf-stack-hit');
-  const stackZoom = stack.querySelector('.pf-stack-zoom');
-  const count = stack.querySelector('#pf-stack-count');
-  const caption = stack.querySelector('#pf-stack-caption');
-  const flowViews = [...document.querySelectorAll('[data-flow-view]')];
-  let stackIndex = 0;
-  let isSwapping = false;
-  let queuedTech = null;
-  let expandedTech = 0;
-
-  function expandTech(index) {
-    if (expandedTech === index) return;
-    expandedTech = index;
-    techButtons.forEach((button, i) => {
-      const active = i === index;
-      button.setAttribute('aria-expanded', String(active));
-      button.closest('.pf-tech-entry').dataset.active = String(active);
-      techPanels[i].inert = !active;
+  // Director's notebook. Keep video and review controls local to this section.
+  const library = document.getElementById('ai-tools');
+  const players = [...library.querySelectorAll('video')];
+  function pauseClips() {
+    players.forEach(player => player.pause());
+  }
+  function choose(group, target) {
+    pauseClips();
+    library.querySelectorAll('[data-kb="' + group + '"]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.getAttribute('aria-controls') === target));
+    });
+    library.querySelectorAll('[data-deck="' + group + '"]').forEach(panel => {
+      panel.hidden = panel.id !== target;
     });
   }
-
-  function selectTech(index) {
-    expandTech(index);
-    if (isSwapping) {
-      queuedTech = index;
-      return;
-    }
-    if (index === stackIndex) return;
-    const next = (stackIndex + 1) % stackCards.length;
-    swap(index === next ? 1 : -1);
-  }
-
-  techButtons.forEach((button, i) => button.addEventListener('click', () => selectTech(i)));
-
-  function renderStack(index, announce = true) {
-    stackIndex = (index + stackCards.length) % stackCards.length;
-    stackCards.forEach((card, i) => {
-      card.dataset.depth = (i - stackIndex + stackCards.length) % stackCards.length;
-      card.setAttribute('aria-hidden', String(i !== stackIndex));
-      card.inert = i !== stackIndex;
+  library.querySelectorAll('[data-kb]').forEach(button => {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-pressed') !== 'true') choose(button.dataset.kb, button.getAttribute('aria-controls'));
     });
-    flowViews.forEach((view, i) => { view.hidden = i !== stackIndex; });
-    const { title, description } = stackCards[stackIndex].dataset;
-    if (caption.textContent !== title) caption.textContent = title;
-    stackZoom.dataset.title = title;
-    stackZoom.dataset.description = description;
-    stackZoom.setAttribute('aria-label', '查看' + title + '原图');
-    if (queuedTech === null) expandTech(stackIndex);
-    if (announce) count.textContent = formatPosition(stackIndex + 1, stackCards.length);
-  }
-
-  function dragPose(distance) {
-    const x = Math.max(-175, Math.min(175, distance * .82));
-    return `translate3d(${x}px,${-Math.abs(x) * .075}px,0) rotate(${x * .064}deg) scale(1)`;
-  }
-
-  async function swap(direction, distance = 0, velocity = 0) {
-    if (isSwapping) return;
-    const next = stackIndex + direction;
-    const departing = stackCards[stackIndex];
-    if (motion.matches) {
-      departing.style.removeProperty('transform');
-      renderStack(next);
-      return;
-    }
-    isSwapping = true;
-    stack.setAttribute('aria-busy', 'true');
-    const exitDistance = Math.min(departing.offsetWidth * .64, 195);
-    const start = dragPose(distance);
-    const flight = `translate3d(${exitDistance * direction}px,-18px,0) rotate(${direction * 13}deg) scale(.97)`;
-    const exitTime = Math.round(duration * (Math.abs(velocity) > .5 ? .34 : .42));
-    let outgoing;
-    let returning;
-    try {
-      departing.dataset.tossing = 'out';
-      outgoing = departing.animate(
-        [{ transform:start },{ transform:flight }],
-        { duration:exitTime,easing,fill:'both' }
-      );
-      departing.style.removeProperty('transform');
-      renderStack(next, false);
-      await outgoing.finished;
-      departing.dataset.tossing = 'return';
-      const style = getComputedStyle(departing);
-      const landing = `translate3d(${style.getPropertyValue('--px')},${style.getPropertyValue('--py')},0) rotate(${style.getPropertyValue('--rot')}) scale(${style.getPropertyValue('--scale')})`;
-      returning = departing.animate(
-        [{ transform:flight,opacity:1 },{ transform:landing,opacity:.81 }],
-        { duration:duration - exitTime,easing,fill:'both' }
-      );
-      outgoing.cancel();
-      await returning.finished;
-    } catch {
-      // Commit the new order even when an in-flight animation gets cancelled.
-    } finally {
-      departing.removeAttribute('data-tossing');
-      outgoing?.cancel();
-      returning?.cancel();
-      renderStack(next);
-      stack.removeAttribute('aria-busy');
-      isSwapping = false;
-      if (queuedTech !== null) {
-        const selected = queuedTech;
-        queuedTech = null;
-        selectTech(selected);
-      }
-    }
-  }
-
-  connectDrag(stackHit, distance => {
-    stackCards[stackIndex].style.transform = dragPose(distance);
-  }, (direction, distance, velocity) => {
-    if (direction) swap(direction, distance, velocity);
-    else stackCards[stackIndex].style.removeProperty('transform');
-  }, () => !isSwapping);
-  stackHit.addEventListener('click', event => {
-    if (!event.target.closest('[data-flow-node]')) swap(1);
   });
-  stack.querySelector('.pf-stack-prev').addEventListener('click', () => swap(-1));
-  stack.querySelector('.pf-stack-next').addEventListener('click', () => swap(1));
-  stack.addEventListener('keydown', event => {
-    if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
-    event.preventDefault();
-    swap(event.key === 'ArrowRight' ? 1 : -1);
+  document.querySelectorAll('[data-open-kb]').forEach(a => {
+    a.addEventListener('click', () => choose('main', a.dataset.openKb));
   });
-  renderStack(0);
+  library.querySelectorAll('[data-kb-review]').forEach(button => {
+    button.addEventListener('click', () => {
+      const index = cases.findIndex(work => work.asset === button.dataset.kbReview);
+      if (index < 0) return;
+      pauseClips();
+      openReview(index, button);
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    const observeClips = new IntersectionObserver(events => {
+      events.forEach(event => { if (!event.isIntersecting) event.target.pause(); });
+    });
+    players.forEach(player => observeClips.observe(player));
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pauseClips(); });
   const toast = document.querySelector('#pf-toast');
   let toastTimer;
   function fallbackCopy(value) {
@@ -727,5 +585,74 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => toast.classList.remove('is-visible'),copied ? 3000 : 5500);
     });
+  });
+})();
+
+// The four-column reading view is derived from the published work notes.
+// Preserve the separate Feishu screenshot, including its original column names.
+(() => {
+  const dialog = document.getElementById('lightbox');
+  const viewport = document.getElementById('proof-viewport');
+  const image = document.getElementById('lightbox-image');
+  const sheet = document.getElementById('topic-sheet');
+  const tools = document.getElementById('topic-tools');
+  const toggle = document.getElementById('topic-switch');
+  const zoom = document.getElementById('topic-scale');
+  const original = document.getElementById('pf-lightbox-original');
+  const body = sheet.querySelector('tbody');
+  for (const work of window.portfolioCases.filter(work => work.topic && work.fullVideo)) {
+    const row = body.insertRow();
+    for (const value of [work.title, work.topic.angle, work.topic.hook]) {
+      row.insertCell().textContent = value;
+    }
+    const link = document.createElement('a');
+    link.href = work.links.find(link => link.url.includes('douyin.com'))?.url || work.fullVideo;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = '查看作品 ↗';
+    link.setAttribute('aria-label', '查看作品《' + work.title + '》');
+    row.insertCell().append(link);
+  }
+  function setZoom(expanded) {
+    dialog.classList.toggle('is-zoomed', expanded);
+    zoom.setAttribute('aria-pressed', String(expanded));
+    zoom.textContent = expanded ? '恢复比例 −' : '放大局部 ＋';
+  }
+  function showTopics(asImage) {
+    sheet.hidden = asImage;
+    image.hidden = !asImage;
+    zoom.hidden = original.hidden = !asImage;
+    toggle.textContent = asImage ? '看选题整理' : '看飞书截图';
+    document.getElementById('lightbox-kind').textContent = asImage ? '飞书原图' : '根据本站作品复盘整理';
+    setZoom(false);
+    viewport.scrollTo(0,0);
+  }
+  document.querySelectorAll('[data-lightbox]').forEach(trigger => trigger.addEventListener('click', () => {
+    const topics = trigger.hasAttribute('data-topics');
+    tools.hidden = !topics;
+    viewport.tabIndex = topics || dialog.classList.contains('is-rewrite') ? 0 : -1;
+    if (topics) showTopics(false);
+    else {
+      sheet.hidden = true;
+      image.hidden = false;
+      setZoom(false);
+    }
+    viewport.scrollTo({top:0,left:0,behavior:'instant'});
+    dialog.querySelector('.lightbox-inner').scrollTop = 0;
+  }));
+  toggle.addEventListener('click', () => showTopics(image.hidden));
+  function magnify(x,y) {
+    const w = image.offsetWidth;
+    const left = viewport.scrollLeft;
+    const top = viewport.scrollTop;
+    setZoom(!dialog.classList.contains('is-zoomed'));
+    const ratio = image.offsetWidth / w;
+    viewport.scrollTo({left:(left + x) * ratio - x, top:(top + y) * ratio - y, behavior:'instant'});
+  }
+  zoom.addEventListener('click', () => magnify(viewport.clientWidth / 2, viewport.clientHeight / 2));
+  image.addEventListener('click', event => {
+    if (!dialog.classList.contains('has-topics')) return;
+    const bounds = viewport.getBoundingClientRect();
+    magnify(event.clientX - bounds.left, event.clientY - bounds.top);
   });
 })();
