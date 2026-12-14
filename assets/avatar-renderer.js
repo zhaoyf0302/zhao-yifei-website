@@ -254,11 +254,15 @@ var ClayAvatar = (() => {
     vec3 rgb;
     float key;
     float opacity;
+    float distanceField;
   };
 
   Portrait character(sampler2D map, vec2 uv, vec4 eye0, vec4 eye1, vec4 plate0, vec4 plate1, vec4 whites, vec2 tile) {
-    vec2 sampleAt = uv;
-    if (hasEyeOpening < .5) sampleAt = moveEye(moveEye(uv,eye0),eye1);
+    // The outline atlas shares the pose UVs. G and B give the inward
+    // sampling vector in quarter-pixels, zero everywhere inside the face.
+    vec3 outline = texture2D(silhouette,maskUv(uv,tile)).rgb;
+    vec2 sampleAt = uv + (outline.gb*255.0-128.0) * (hasSilhouette*hasPortraitAlpha/2048.0);
+    if (hasEyeOpening < .5) sampleAt = moveEye(moveEye(sampleAt,eye0),eye1);
     vec4 texel = texture2D(map,sampleAt);
     // Premultiplication keeps transparent texels from darkening the sampled edge.
     vec3 rgb = texel.rgb / max(mix(1.0,texel.a,hasPortraitAlpha),.001);
@@ -266,12 +270,17 @@ var ClayAvatar = (() => {
       rgb = drawIris(map,uv,rgb,eye0,plate0,whites.xy,tile);
       rgb = drawIris(map,uv,rgb,eye1,plate1,whites.zw,tile);
     }
+    // Reject olive spill only in the narrow transition from texture to stage.
+    float rim = hasSilhouette * hasPortraitAlpha * (1.0-smoothstep(.58,.66,outline.r));
+    float olive = smoothstep(.025,.085,rgb.g-rgb.b) * (1.0-smoothstep(.02,.14,rgb.r-rgb.g));
+    float excess = max(0.0,rgb.g - .5*(rgb.r+rgb.b));
+    rgb += rim * olive * excess * vec3(.68,-.81,.17);
     // Keep the original weighting inside the portrait during pose interpolation.
     float luma = dot(rgb, vec3(.21,.72,.07));
     float green = smoothstep(-.020,.017,rgb.g-rgb.r)
       * smoothstep(.061,.104,rgb.r-rgb.b)
       * smoothstep(.20,.33,luma);
-    return Portrait(rgb,1.0-green,mix(1.0,texel.a,hasPortraitAlpha));
+    return Portrait(rgb,1.0-green,mix(1.0,texel.a,hasPortraitAlpha),outline.r);
   }
 
   void main() {
@@ -282,20 +291,20 @@ var ClayAvatar = (() => {
     float key = mix(a.key,b.key,appearance);
     float alpha = mix(smoothstep(.24,.76,key),coverage,hasPortraitAlpha);
     if (hasSilhouette > .5) {
-      float edgeA = texture2D(silhouette,maskUv(uvA,maskTileA)).r;
-      float edgeB = texture2D(silhouette,maskUv(uvB,maskTileB)).r;
+      float edgeA = a.distanceField;
+      float edgeB = b.distanceField;
       // Interpolate the outline itself so occluded ears or cheeks do not double-expose.
-      // One source pixel is about .02 in the signed-distance atlas.
-      float choke = .02*hasPortraitAlpha;
-      alpha = smoothstep(.481+choke,.519+choke,mix(edgeA,edgeB,blend));
-      if (hasPortraitAlpha > .5) alpha *= smoothstep(.01,.18,coverage);
+      // R stores signed distance (5 levels per source pixel), not coverage.
+      // Blend the two distances before antialiasing, including the ear and nape.
+      float dist = (mix(edgeA,edgeB,blend)*255.0-128.0)/5.0;
+      alpha = smoothstep(-1.0,1.0,dist);
     }
     alpha *= 1.0-fadeBottom*smoothstep(.78,.996,mix(uvA.y,uvB.y,blend));
     float weightA = a.opacity*max(a.key,.04*hasSilhouette);
     float weightB = b.opacity*max(b.key,.04*hasSilhouette);
     vec3 color = mix(a.rgb*weightA,b.rgb*weightB,appearance)
       / max(mix(weightA,weightB,appearance),.001);
-    gl_FragColor = vec4(color*(1.0-shade), alpha);
+    gl_FragColor = vec4(alpha > 0.0 ? color*(1.0-shade) : vec3(0.0), alpha);
   }
 `;
   function meshIndices(side) {

@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Noto+Sans+SC:wght@400;500;600;700;800&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" media="print" onload="this.media='all'" >
   <link rel="stylesheet" href="assets/avatar-hero.css">
-  <script defer src="assets/avatar-renderer.js?v=despill-2"></script>
-  <script defer src="assets/avatar/original-eyes/pose-mesh.js"></script>
+  <script defer src="assets/avatar-renderer.js?v=8159804cd1e2"></script>
+  <script defer src="assets/avatar/original-eyes/pose-mesh.js?v=2e532c6f8094"></script>
   <script defer src="assets/avatar-hero.js?v=a94f7c90c0"></script>
   <script defer src="assets/avatar-gaze.js"></script>
   <style>
@@ -288,7 +288,8 @@
     <section class="avatar-story is-onstage" id="avatar-story" aria-labelledby="hero-title">
       <div class="avatar-stage" id="portrait-stage">
         <div class="avatar-picture" aria-hidden="true">
-          <img class="avatar-poster" src="assets/avatar/original-eyes/front.png?v=despill-2" alt="" width="512" height="512" fetchpriority="high">
+          <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><clipPath id="portrait-contour" clipPathUnits="objectBoundingBox"><path d="M0.000000 0.683594 L0.294922 0.683594 Q0.343750 0.660156 0.355469 0.638672 Q0.382813 0.595703 0.402344 0.593750 L0.402344 0.568359 C0.402344 0.560547 0.400391 0.558594 0.394531 0.552734 Q0.363281 0.521484 0.354297 0.486328 Q0.353516 0.482422 0.347656 0.480469 C0.324219 0.472656 0.324219 0.455078 0.312500 0.431641 Q0.291016 0.392578 0.294141 0.376953 Q0.294922 0.363281 0.300781 0.355469 Q0.279297 0.339844 0.277344 0.298828 Q0.271484 0.296875 0.265625 0.296875 Q0.244141 0.289063 0.269531 0.232422 Q0.250000 0.238281 0.269531 0.197266 Q0.277344 0.181641 0.292969 0.166016 Q0.287109 0.152344 0.345703 0.115234 Q0.328125 0.113281 0.353516 0.099609 Q0.375000 0.087891 0.394531 0.087891 Q0.394531 0.072266 0.412109 0.072266 Q0.457031 0.037109 0.513672 0.058594 Q0.535156 0.064453 0.542969 0.087891 Q0.599609 0.064453 0.630859 0.107422 Q0.642578 0.121094 0.642578 0.132813 Q0.687500 0.148438 0.716797 0.208984 Q0.732422 0.240234 0.716797 0.253906 Q0.722656 0.292969 0.697266 0.330078 L0.693359 0.353516 C0.710938 0.384766 0.687500 0.406250 0.675781 0.435547 C0.667969 0.460938 0.662109 0.468750 0.646484 0.474609 C0.642578 0.476563 0.643750 0.484375 0.639648 0.494141 C0.632813 0.515625 0.621875 0.532031 0.609570 0.546094 C0.605469 0.550781 0.605469 0.554688 0.605469 0.562500 L0.603516 0.587891 Q0.603516 0.593750 0.611328 0.595703 Q0.642578 0.605469 0.667969 0.644531 Q0.683594 0.666016 0.712891 0.683594 L1.000000 0.683594 L1.054688 1.054688 L-0.042969 1.054688 Z"/></clipPath></defs></svg>
+          <img class="avatar-poster" style="clip-path:url(#portrait-contour)" src="assets/avatar/original-eyes/front.png?v=despill-2" alt="" width="512" height="512" fetchpriority="high">
           <canvas class="avatar-canvas"></canvas>
         </div>
         <div class="avatar-shade" aria-hidden="true"></div>
